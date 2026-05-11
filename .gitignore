@@ -1,0 +1,12 @@
+# Lokální analýzy s citlivými daty (adresy, ceny, vyjednávací čísla)
+prague2-investment-analysis.html
+*-analysis.html
+*-investment-*.html
+
+# Osobní poznámky
+CLAUDE.local.md
+*.local.md
+
+# OS
+.DS_Store
+Thumbs.db
