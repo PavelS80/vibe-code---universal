@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base 2 Base — Natáčíme. Stavíme. Řešíme.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;--bg-2:#0e0e0e;--bg-3:#141414;
+  --text:#f5f5f5;--text-dim:#a0a0a0;--text-faint:#5a5a5a;
+  --accent:#ff3b2e;--accent-dim:#7a1c14;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+.grain{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>")}
+.letterbox{position:fixed;left:0;right:0;height:18px;background:#000;z-index:200;pointer-events:none}
+.letterbox.top{top:0}.letterbox.bottom{bottom:0}
+
+.clapper{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .6s .4s;overflow:hidden}
+.clapper.gone{opacity:0;pointer-events:none}
+.clapper-board{width:80%;max-width:520px;font-family:'Bebas Neue',sans-serif;color:#fff;position:relative}
+.clapper-top{display:flex;height:48px;background:repeating-linear-gradient(135deg,#fff 0 24px,#000 24px 48px);border:2px solid #fff;transform-origin:left center;animation:clap 1.4s ease-out forwards;animation-delay:.4s}
+.clapper-bottom{padding:18px 24px;border:2px solid #fff;border-top:none;background:#0a0a0a;display:flex;flex-direction:column;gap:8px}
+.clapper-row{display:flex;justify-content:space-between;font-size:18px;letter-spacing:0.08em}
+.clapper-row .v{color:var(--accent)}
+.clapper-title{font-size:40px;letter-spacing:0.05em;text-align:center;margin-top:6px}
+@keyframes clap{0%{transform:rotate(-45deg)}40%{transform:rotate(-45deg)}80%{transform:rotate(0deg)}90%{transform:rotate(-4deg)}100%{transform:rotate(0deg)}}
+
+.hud{position:fixed;z-index:300;color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;pointer-events:none}
+.hud .timecode{top:30px;left:32px;position:fixed}
+.hud .rec{top:30px;right:32px;position:fixed;display:flex;align-items:center;gap:8px;color:var(--accent);pointer-events:auto;cursor:pointer}
+.hud .rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite;box-shadow:0 0 12px var(--accent)}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.scrollbar{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:400;width:0;box-shadow:0 0 12px var(--accent)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:150;padding:55px 32px 18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+nav .logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.15em;pointer-events:auto;display:flex;align-items:baseline;gap:8px}
+nav .logo .b{font-size:36px;line-height:1;color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;pointer-events:auto}
+nav ul a{opacity:.7;transition:opacity .2s,color .2s;position:relative;cursor:pointer}
+nav ul a:hover{opacity:1;color:var(--accent)}
+nav ul a::before{content:attr(data-i);margin-right:6px;color:var(--accent);opacity:.6;font-size:9px;vertical-align:top}
+@media(max-width:1100px){nav ul{display:none}}
+
+section{position:relative;padding:140px 32px;border-top:1px solid var(--border)}
+.container{max-width:1440px;margin:0 auto;position:relative}
+.section-meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-faint);display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.section-meta .num{color:var(--accent);font-weight:500}
+.section-meta .line{flex:1;max-width:60px;height:1px;background:var(--border-strong)}
+h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.005em;line-height:0.92}
+.lede{font-size:clamp(18px,1.8vw,22px);color:var(--text-dim);max-width:640px;font-weight:300;line-height:1.55}
+
+/* HERO + CTA */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:160px 32px 80px;position:relative;overflow:hidden;border-top:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 60%, rgba(255,59,46,0.08), transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 30%, rgba(255,255,255,0.025), transparent 60%);pointer-events:none}
+.hero-bg{position:absolute;inset:0;background:url('https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?auto=compress&w=1800&q=70') center/cover no-repeat;opacity:.20;filter:grayscale(0.7) contrast(1.1);pointer-events:none}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.7) 0%,rgba(7,7,7,.85) 60%,rgba(7,7,7,1) 100%)}
+.hero .container{position:relative;z-index:2}
+.hero .tagline{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-dim);margin-bottom:48px;display:flex;align-items:center;gap:14px}
+.hero .tagline::before{content:"";width:48px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(80px,16vw,260px);text-transform:uppercase;line-height:0.86;letter-spacing:-0.01em}
+.hero h1 span{display:block}
+.hero h1 .line-2{padding-left:8vw;color:var(--text-dim)}
+.hero h1 .line-3{padding-left:16vw;color:var(--accent);font-style:italic}
+.hero .description{margin-top:64px;max-width:560px;color:var(--text-dim);font-size:17px;line-height:1.6;font-weight:300}
+.hero .scenes{position:absolute;right:32px;top:28%;display:flex;flex-direction:column;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint);writing-mode:vertical-rl;text-orientation:mixed;z-index:3}
+.hero .scenes span{display:flex;align-items:center;gap:10px}
+.hero .scenes span::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+@media(max-width:1000px){.hero .scenes{display:none}}
+
+.hero .cta-row{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
+.btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:14px;padding:18px 28px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;transition:all .2s;cursor:pointer}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:#fff;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--accent)}
+.btn-primary .arr{transition:transform .25s}
+.btn-primary:hover .arr{transform:translateX(6px)}
+.btn-ghost{border:1px solid var(--border-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;border-top:1px solid var(--border-strong);padding-top:32px;max-width:880px}
+.hero .stats .stat{padding:0 24px 0 0;border-left:1px solid var(--border);padding-left:24px}
+.hero .stats .stat:first-child{border-left:none;padding-left:0}
+.hero .stats .stat .big{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--text)}
+.hero .stats .stat .big .accent{color:var(--accent)}
+.hero .stats .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
+@media(max-width:700px){.hero .stats{grid-template-columns:1fr;gap:24px}.hero .stats .stat{border-left:none;border-top:1px solid var(--border);padding:24px 0 0}}
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-faint);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
+.scroll-cue::after{content:"";width:1px;height:48px;background:linear-gradient(to bottom,var(--accent),transparent);animation:fall 1.8s ease-in-out infinite}
+@keyframes fall{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.marquee{overflow:hidden;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);padding:24px 0;background:#000}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 40s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim)}
+.marquee-track span{display:inline-flex;align-items:center;gap:48px}
+.marquee-track span::after{content:"●";color:var(--accent);font-size:14px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ABOUT — BA SLIDER */
+.about{background:var(--bg-2)}
+.about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+@media(max-width:1100px){.about .grid{grid-template-columns:1fr;gap:48px}}
+.about h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase;margin-bottom:32px}
+.about h2 .accent{color:var(--accent)}
+.about .body p{font-size:17px;line-height:1.7;color:var(--text-dim);margin-bottom:24px;font-weight:300;max-width:540px}
+.about .body p strong{color:var(--text);font-weight:500}
+.about .perks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;max-width:540px}
+.about .perks div{padding:18px 20px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;color:var(--text);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.015)}
+.about .perks div::before{content:"+";color:var(--accent);font-size:18px}
+
+.ba-slider{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--border);background:#000;user-select:none;touch-action:none;cursor:ew-resize}
+.ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(0.4) contrast(1.05) brightness(0.85);pointer-events:none}
+.ba-slider .after{clip-path:inset(0 0 0 50%)}
+.ba-slider .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);box-shadow:0 0 16px var(--accent);transform:translateX(-50%);pointer-events:none;z-index:3}
+.ba-slider .handle::before,.ba-slider .handle::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border:2px solid var(--accent);background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ba-slider .handle::after{content:"⇆";color:var(--accent);font-size:18px;border:none;background:transparent;line-height:48px;font-family:'JetBrains Mono',monospace;font-weight:700}
+.ba-slider .label{position:absolute;top:18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#fff;background:rgba(0,0,0,.8);padding:6px 12px;backdrop-filter:blur(8px);z-index:4;text-transform:uppercase}
+.ba-slider .label.left{left:18px}
+.ba-slider .label.right{right:18px;color:var(--accent)}
+
+/* EQUIPMENT */
+.equipment{padding-bottom:80px}
+.equipment .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:80px}
+@media(max-width:900px){.equipment .intro{grid-template-columns:1fr;gap:24px}}
+.equipment .intro h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.equipment .intro h2 .accent{color:var(--accent)}
+.equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);perspective:1200px}
+@media(max-width:1100px){.equip-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.equip-grid{grid-template-columns:1fr}}
+.equip-card{background:var(--bg);padding:40px 32px;min-height:340px;position:relative;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:background .4s,transform .3s ease-out;overflow:hidden;transform-style:preserve-3d}
+.equip-card .photo-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .5s;filter:grayscale(0.5) contrast(1.1)}
+.equip-card .photo-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.4),rgba(7,7,7,.92))}
+.equip-card:hover{background:var(--bg-3)}
+.equip-card:hover .photo-bg{opacity:.8}
+.equip-card:hover .icon{transform:scale(1.06);color:var(--accent)}
+.equip-card > *{position:relative;z-index:2}
+.equip-card .num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--text-faint);position:absolute;top:24px;right:24px;z-index:3}
+.equip-card:hover .num{color:var(--accent)}
+.equip-card .icon{width:64px;height:64px;color:var(--text);transition:transform .4s ease,color .4s}
+.equip-card .icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.2}
+.equip-card h3{font-size:32px;text-transform:uppercase;letter-spacing:0.01em;margin-top:32px}
+.equip-card .desc{color:var(--text-dim);font-size:14px;margin-top:10px;font-weight:300;line-height:1.5}
+.equip-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.equip-card .tags span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-dim);border:1px solid var(--border-strong);padding:4px 10px;text-transform:uppercase;background:rgba(0,0,0,.4)}
+.equip-card .open-cue{position:absolute;bottom:24px;right:24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);opacity:0;transform:translateX(-8px);transition:all .3s;z-index:3;display:flex;align-items:center;gap:6px}
+.equip-card:hover .open-cue{opacity:1;transform:translateX(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:9000;display:none;align-items:center;justify-content:center;padding:40px 20px;opacity:0;transition:opacity .3s}
+.modal-overlay.open{display:flex;opacity:1}
+.modal{max-width:920px;width:100%;background:var(--bg-2);border:1px solid var(--border-strong);max-height:90vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform .3s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border:1px solid var(--border-strong);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:18px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:10;transition:all .2s}
+.modal-close:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.modal-header{position:relative;height:280px;overflow:hidden;background:#000}
+.modal-header img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) contrast(1.05) brightness(0.8)}
+.modal-header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg-2));pointer-events:none}
+.modal-header .tag{position:absolute;top:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);background:rgba(0,0,0,.6);padding:6px 12px;text-transform:uppercase;backdrop-filter:blur(6px);z-index:2}
+.modal-header h2{position:absolute;bottom:24px;left:32px;right:32px;font-size:clamp(40px,5vw,72px);text-transform:uppercase;line-height:0.92;z-index:2}
+.modal-body{padding:40px 32px}
+.modal-body .lead{font-size:17px;line-height:1.6;color:var(--text-dim);margin-bottom:32px;max-width:680px;font-weight:300}
+.modal-body h3{font-size:24px;text-transform:uppercase;margin-bottom:18px;color:var(--accent)}
+.modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-bottom:24px}
+@media(max-width:600px){.modal-specs{grid-template-columns:1fr}}
+.modal-specs .row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);gap:14px}
+.modal-specs .row:nth-child(even){border-right:none}
+.modal-specs .row:last-child,.modal-specs .row:nth-last-child(2){border-bottom:none}
+.modal-specs .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint)}
+.modal-specs .val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:0.02em;text-align:right}
+.modal-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px}
+.modal-variants div{padding:14px 16px;border:1px solid var(--border-strong);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;background:rgba(255,255,255,.02);text-align:center}
+.modal-variants div strong{display:block;color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.05em;margin-bottom:4px}
+
+/* PROCESS */
+.process{background:var(--bg);position:relative;overflow:hidden}
+.process::before{content:"";position:absolute;left:50%;top:30%;width:80%;height:1px;background:var(--border-strong);transform:translateX(-50%)}
+.process .header{margin-bottom:80px}
+.process h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.process h2 .accent{color:var(--accent);font-style:italic}
+.proc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);position:relative;z-index:2}
+@media(max-width:1100px){.proc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.proc-grid{grid-template-columns:1fr}}
+.proc-step{background:var(--bg);padding:40px 28px;position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.proc-step:hover{background:var(--bg-3)}
+.proc-step .num{font-family:'Bebas Neue',sans-serif;font-size:96px;line-height:0.8;color:var(--accent);opacity:.25;transition:opacity .3s}
+.proc-step:hover .num{opacity:.6}
+.proc-step .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text-faint);text-transform:uppercase;margin-top:18px}
+.proc-step h4{font-size:24px;text-transform:uppercase;margin:14px 0 14px}
+.proc-step p{color:var(--text-dim);font-size:13px;line-height:1.6;font-weight:300}
+.proc-step .arrow{position:absolute;top:50%;right:-12px;width:24px;height:24px;background:var(--bg);transform:translateY(-50%) rotate(45deg);border-top:1px solid var(--border);border-right:1px solid var(--border);z-index:3}
+.proc-step:last-child .arrow{display:none}
+@media(max-width:1100px){.proc-step .arrow{display:none}}
+
+/* SPECIAL */
+.special{background:var(--bg-2);position:relative;overflow:hidden}
+.special::before{content:"";position:absolute;left:-200px;top:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,59,46,0.06),transparent 70%);pointer-events:none}
+.special .header{margin-bottom:80px}
+.special h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.special h2 .accent{color:var(--accent)}
+.special .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border)}
+@media(max-width:900px){.special .grid{grid-template-columns:1fr}}
+.special-card{padding:56px 48px;position:relative;background:var(--bg);border-right:1px solid var(--border);overflow:hidden;min-height:480px}
+.special-card:last-child{border-right:none;border-left:1px solid var(--border)}
+@media(max-width:900px){.special-card{border-right:none;border-bottom:1px solid var(--border)}.special-card:last-child{border-bottom:none;border-left:none}}
+.special-card .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:24px;position:relative;z-index:2}
+.special-card h3{font-size:64px;text-transform:uppercase;letter-spacing:0;margin-bottom:24px;position:relative;z-index:2}
+.special-card .body{color:var(--text-dim);font-size:16px;line-height:1.6;margin-bottom:32px;font-weight:300;max-width:480px;position:relative;z-index:2}
+.special-card ul{list-style:none;position:relative;z-index:2}
+.special-card ul li{padding:14px 0;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;text-transform:uppercase}
+.special-card ul li:last-child{border-bottom:1px solid var(--border)}
+.special-card ul li::before{content:"+";color:var(--accent);font-size:16px}
+.special-card .visual-bg{position:absolute;right:0;top:0;width:30%;height:100%;opacity:0.10;pointer-events:none;font-family:'Bebas Neue',sans-serif;font-size:280px;line-height:0.8;color:var(--accent);overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding-right:24px}
+
+/* MAP */
+.mapsec{background:var(--bg);position:relative}
+.mapsec .header{margin-bottom:48px}
+.mapsec h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.mapsec h2 .accent{color:var(--accent);font-style:italic}
+.mapsec .row{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:1000px){.mapsec .row{grid-template-columns:1fr}}
+.map-svg{width:100%;height:auto;background:#000;border:1px solid var(--border);padding:32px}
+.map-svg path.cz{fill:rgba(255,255,255,.05);stroke:var(--border-strong);stroke-width:1;transition:fill .3s,stroke .3s;cursor:pointer}
+.map-svg path.cz:hover{fill:rgba(255,59,46,.35);stroke:var(--accent)}
+.map-svg path.cz.active{fill:rgba(255,59,46,.55);stroke:var(--accent)}
+.map-svg .pin{fill:var(--accent);stroke:#fff;stroke-width:1.5;cursor:pointer;transition:transform .2s}
+.map-svg .pin:hover{transform:scale(1.4);transform-origin:center}
+.map-side{display:flex;flex-direction:column;gap:14px}
+.map-side .tag-lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);margin-bottom:8px;text-transform:uppercase}
+.map-side h3{font-size:32px;text-transform:uppercase;margin-bottom:8px}
+.map-side .desc{color:var(--text-dim);font-size:14px;line-height:1.6;font-weight:300;margin-bottom:16px}
+.map-side .list{border:1px solid var(--border);max-height:300px;overflow-y:auto}
+.map-side .list .row-item{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--border);cursor:pointer;transition:background .2s,color .2s}
+.map-side .list .row-item:first-child{border-top:none}
+.map-side .list .row-item:hover{background:var(--bg-2);color:var(--accent)}
+.map-side .list .row-item.active{background:var(--bg-2);color:var(--accent)}
+.map-side .list .row-item .name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.04em}
+.map-side .list .row-item .num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-faint)}
+.map-side .list .row-item.active .num{color:var(--accent)}
+.map-side .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:14px}
+.map-side .stats div{background:var(--bg-2);padding:18px;text-align:left}
+.map-side .stats div .big{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--accent);line-height:1}
+.map-side .stats div .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
+
+/* CONFIGURATOR */
+.configurator{background:var(--bg-2);position:relative;overflow:hidden}
+.configurator .header{margin-bottom:48px}
+.configurator h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.configurator h2 .accent{color:var(--accent)}
+.configurator .row{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+@media(max-width:1000px){.configurator .row{grid-template-columns:1fr}}
+.cfg-options{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:600px){.cfg-options{grid-template-columns:1fr}}
+.cfg-options label{padding:18px 20px;border:1px solid var(--border-strong);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .2s;user-select:none;background:var(--bg)}
+.cfg-options label:hover{border-color:var(--accent)}
+.cfg-options label.checked{background:rgba(255,59,46,.08);border-color:var(--accent)}
+.cfg-options label input{display:none}
+.cfg-options label .name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em;text-transform:uppercase}
+.cfg-options label .price{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-dim);text-transform:uppercase}
+.cfg-options label.checked .price{color:var(--accent)}
+.cfg-summary{padding:32px;background:#000;border:1px solid var(--border-strong);position:relative;position:sticky;top:90px}
+.cfg-summary::before{content:"BASECAMP CFG";position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--accent)}
+.cfg-summary .tag-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.cfg-summary h3{font-size:32px;text-transform:uppercase;margin-bottom:24px}
+.cfg-summary .stat-row{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border)}
+.cfg-summary .stat-row:last-child{border-bottom:1px solid var(--border)}
+.cfg-summary .stat-row .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-dim);text-transform:uppercase}
+.cfg-summary .stat-row .val{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text);letter-spacing:0.04em}
+.cfg-summary .stat-row .val.acc{color:var(--accent)}
+.cfg-summary .note{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-faint);margin-top:24px;line-height:1.5;text-transform:uppercase}
+.cfg-summary .send{margin-top:24px;width:100%;background:var(--accent);color:#000;padding:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;display:block;text-align:center;transition:background .2s}
+.cfg-summary .send:hover{background:#fff}
+
+/* GREEN */
+.green{background:var(--bg);position:relative;overflow:hidden}
+.green::before{content:"";position:absolute;right:-100px;top:0;width:500px;height:500px;background:radial-gradient(circle,rgba(80,200,120,0.05),transparent 70%);pointer-events:none}
+.green .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start;margin-bottom:96px}
+@media(max-width:1000px){.green .lead{grid-template-columns:1fr;gap:32px}}
+.green h2{font-size:clamp(40px,6vw,88px);text-transform:uppercase;line-height:0.95}
+.green h2 .accent{color:var(--accent);font-style:italic}
+.green .body p{color:var(--text-dim);font-size:17px;line-height:1.7;margin-bottom:24px;font-weight:300;max-width:520px}
+.green .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:64px}
+@media(max-width:900px){.green .three{grid-template-columns:1fr}}
+.green .three .point{background:var(--bg);padding:40px 32px;min-height:240px}
+.green .three .point .num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);margin-bottom:20px}
+.green .three .point h4{font-size:24px;text-transform:uppercase;margin-bottom:14px;font-family:'Bebas Neue',sans-serif;font-weight:400}
+.green .three .point p{color:var(--text-dim);font-size:14px;line-height:1.6;font-weight:300}
+.green .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+@media(max-width:800px){.green .stats{grid-template-columns:repeat(2,1fr)}}
+.green .stats .stat{background:var(--bg);padding:32px 24px;text-align:left}
+.green .stats .stat .big{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1;color:var(--accent)}
+.green .stats .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-top:10px}
+
+/* GALLERY */
+.gallery{padding-bottom:120px;background:var(--bg-2)}
+.gallery .header{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:32px}
+@media(max-width:800px){.gallery .header{flex-direction:column;align-items:start}}
+.gallery h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.gallery h2 .accent{color:var(--accent)}
+.gallery .nav-text{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);display:flex;gap:14px;align-items:center}
+.gallery .nav-text .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+
+.dragroll{position:relative;margin:0 -32px;padding:0 32px}
+.dragroll-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;padding-bottom:18px;scrollbar-width:none}
+.dragroll-track::-webkit-scrollbar{display:none}
+.dragroll-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.dragroll-item{flex:0 0 auto;width:clamp(280px,42vw,560px);aspect-ratio:3/4;position:relative;overflow:hidden;background:#000;border:1px solid var(--border);scroll-snap-align:start;cursor:pointer}
+.dragroll-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.4) contrast(1.05) brightness(0.85);transition:filter .5s,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.dragroll-item:hover img{filter:grayscale(0.1) contrast(1.1) brightness(0.95);transform:scale(1.04)}
+.dragroll-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85));pointer-events:none}
+.dragroll-item .caption{position:absolute;bottom:16px;left:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;color:#fff;text-transform:uppercase;display:flex;justify-content:space-between;z-index:2}
+.dragroll-item .caption .red{color:var(--accent)}
+.dragroll-item .scene-num{position:absolute;top:16px;left:16px;font-family:'Bebas Neue',sans-serif;font-size:64px;color:#fff;line-height:1;mix-blend-mode:difference;z-index:2}
+.dragroll-item .zoom-cue{position:absolute;top:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#fff;background:rgba(0,0,0,.7);padding:4px 8px;text-transform:uppercase;z-index:3;opacity:0;transition:opacity .3s}
+.dragroll-item:hover .zoom-cue{opacity:1}
+
+.dragroll-hint{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text-faint);text-align:center;margin-top:18px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:14px}
+.dragroll-hint::before,.dragroll-hint::after{content:"";width:60px;height:1px;background:var(--border-strong)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9500;display:none;align-items:center;justify-content:center;padding:60px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(0.1) contrast(1.05)}
+.lightbox .lb-close{position:absolute;top:30px;right:30px;width:48px;height:48px;border:1px solid var(--border-strong);background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;cursor:pointer;font-size:18px}
+.lightbox .lb-info{position:absolute;bottom:30px;left:30px;right:30px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase;display:flex;justify-content:space-between;gap:14px}
+.lightbox .lb-info .red{color:var(--accent)}
+.lightbox .lb-nav{position:absolute;top:50%;width:56px;height:56px;border:1px solid var(--border-strong);background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;transition:all .2s}
+.lightbox .lb-nav:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+.lightbox .lb-prev{left:30px;transform:translateY(-50%)}
+.lightbox .lb-next{right:30px;transform:translateY(-50%)}
+
+/* REFS — LOGO STRIP */
+.refs{background:var(--bg);padding:120px 32px}
+.refs .header{margin-bottom:48px}
+.refs h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.refs h2 .accent{color:var(--accent)}
+.refs .lede{margin-bottom:48px}
+.logo-strip{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:42px 0;background:#000}
+.logo-track{display:flex;gap:80px;white-space:nowrap;animation:scroll-logos 35s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.15em;color:var(--text-dim);text-transform:uppercase}
+.logo-track > span{display:flex;align-items:center;gap:80px;flex-shrink:0}
+.logo-track > span::after{content:"●";color:var(--accent);font-size:10px;align-self:center}
+@keyframes scroll-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ref-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px}
+@media(max-width:900px){.ref-quotes{grid-template-columns:1fr}}
+.ref-quote{background:var(--bg);padding:40px 32px;position:relative}
+.ref-quote::before{content:"\""; position:absolute;top:20px;left:24px;font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--accent);line-height:0.5;opacity:.5}
+.ref-quote p{font-size:16px;line-height:1.6;color:var(--text);font-weight:300;margin:32px 0 24px;font-style:italic}
+.ref-quote .author{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--text-faint);text-transform:uppercase;border-top:1px solid var(--border);padding-top:18px}
+.ref-quote .author strong{color:var(--accent);display:block;font-weight:500;letter-spacing:0.2em;margin-bottom:4px}
+
+/* FAQ */
+.faq{background:var(--bg-2);padding:120px 32px}
+.faq .row{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+@media(max-width:900px){.faq .row{grid-template-columns:1fr;gap:32px}}
+.faq h2{font-size:clamp(48px,7vw,108px);text-transform:uppercase}
+.faq h2 .accent{color:var(--accent);font-style:italic}
+.faq .lede{margin-top:24px}
+.faq-list{border:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border);position:relative}
+.faq-item:last-child{border-bottom:none}
+.faq-item button{width:100%;text-align:left;padding:24px 32px 24px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:'Bebas Neue',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:0.02em;color:var(--text);transition:color .2s;background:transparent}
+.faq-item button:hover{color:var(--accent)}
+.faq-item button .plus{flex-shrink:0;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:24px;transition:transform .3s;display:inline-block}
+.faq-item.open button .plus{transform:rotate(45deg)}
+.faq-item .ans{max-height:0;overflow:hidden;transition:max-height .4s ease-out;padding:0 32px 0 24px}
+.faq-item.open .ans{max-height:600px}
+.faq-item .ans p{padding-bottom:24px;color:var(--text-dim);font-size:15px;line-height:1.7;font-weight:300}
+
+/* CONTACT */
+.contact{background:var(--bg)}
+.contact .top{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start;margin-bottom:64px}
+@media(max-width:1000px){.contact .top{grid-template-columns:1fr;gap:32px}}
+.contact h2{font-size:clamp(56px,9vw,148px);text-transform:uppercase;letter-spacing:-0.005em}
+.contact h2 .accent{color:var(--accent);font-style:italic}
+.contact .lede{margin-top:24px}
+.contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border:1px solid var(--border)}
+@media(max-width:900px){.contact .grid{grid-template-columns:1fr}}
+.contact .info{padding:48px 40px;background:var(--bg-2);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:28px}
+@media(max-width:900px){.contact .info{border-right:none;border-bottom:1px solid var(--border)}}
+.contact .info .row{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.contact .info .row:last-child{border-bottom:none}
+.contact .info .row .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-faint);padding-top:6px}
+.contact .info .row .val{font-size:16px;color:var(--text);line-height:1.5;font-weight:400}
+.contact .info .row .val strong{font-family:'Bebas Neue',sans-serif;font-size:24px;font-weight:400;letter-spacing:0.01em;display:block;margin-bottom:4px}
+.contact .info .row .val a{color:var(--accent);transition:opacity .2s}
+.contact .info .row .val a:hover{opacity:.7}
+.contact .info .row .val .meta{color:var(--text-dim);font-size:13px;font-family:'JetBrains Mono',monospace}
+.contact .form{padding:48px 40px;background:var(--bg)}
+.contact .form .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.contact .form .label::before{content:"";width:18px;height:1px;background:var(--accent)}
+.contact .form h3{font-family:'Bebas Neue',sans-serif;font-size:48px;text-transform:uppercase;margin-bottom:8px}
+.contact .form p{color:var(--text-dim);font-size:14px;margin-bottom:32px;font-weight:300}
+.contact .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:600px){.contact .form .row{grid-template-columns:1fr}}
+.contact .form input,.contact .form textarea,.contact .form select{width:100%;background:transparent;border:1px solid var(--border-strong);color:var(--text);padding:16px 18px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.contact .form input:focus,.contact .form textarea:focus,.contact .form select:focus{border-color:var(--accent)}
+.contact .form textarea{resize:vertical;min-height:120px}
+.contact .form select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ff3b2e' stroke-width='1.5'><path d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 18px center}
+.contact .form button{margin-top:24px;width:100%;background:var(--accent);color:#000;padding:20px 24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .2s,transform .15s}
+.contact .form button:hover{background:#fff}
+.contact .form button:active{transform:scale(.99)}
+.contact .form button .arr{transition:transform .25s}
+.contact .form button:hover .arr{transform:translateX(6px)}
+
+footer{padding:64px 32px 40px;background:#000;border-top:1px solid var(--border-strong)}
+footer .container{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+footer .left .big{font-family:'Bebas Neue',sans-serif;font-size:96px;line-height:0.9;text-transform:uppercase;color:var(--text)}
+footer .left .big .accent{color:var(--accent)}
+footer .left .copy{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint);margin-top:24px}
+footer .right{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);text-align:right;display:flex;flex-direction:column;gap:8px}
+footer .right .acc{color:var(--accent)}
+@media(max-width:700px){footer .container{flex-direction:column;align-items:start}footer .right{text-align:left}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.delay-1{transition-delay:.1s}
+.reveal.delay-2{transition-delay:.2s}
+.reveal.delay-3{transition-delay:.3s}
+.reveal.delay-4{transition-delay:.4s}
+
+.cursor-light{position:fixed;pointer-events:none;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,46,0.06),transparent 60%);z-index:1;mix-blend-mode:screen;transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+body:hover .cursor-light{opacity:1}
+
+::selection{background:var(--accent);color:#000}
+::-webkit-scrollbar{width:8px;background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent-dim)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+body.lights-on{--bg:#f4f1ea;--bg-2:#eae5d8;--bg-3:#d8d2bf;--text:#1a1a1a;--text-dim:#5a5a5a;--text-faint:#a09b8e;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.2)}
+body.lights-on .grain{mix-blend-mode:multiply;opacity:.04}
+body.lights-on .hero-bg{opacity:.35}
+body.lights-on .hud .timecode{color:var(--text-dim)}
+body.lights-on .marquee,body.lights-on .logo-strip{background:#1a1a1a;color:#fff}
+body.lights-on .marquee-track,body.lights-on .logo-track{color:#cdcdcd}
+body.lights-on footer{background:#1a1a1a;color:#fff}
+body.lights-on footer .left .copy{color:#888}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="letterbox top"></div>
+<div class="letterbox bottom"></div>
+<div class="cursor-light" id="cursorLight"></div>
+
+<div class="clapper" id="clapper">
+  <div class="clapper-board">
+    <div class="clapper-top"></div>
+    <div class="clapper-bottom">
+      <div class="clapper-row"><span>PROD.</span><span class="v">BASE 2 BASE s.r.o.</span></div>
+      <div class="clapper-row"><span>SCENE</span><span class="v">01</span></div>
+      <div class="clapper-row"><span>TAKE</span><span class="v">2026</span></div>
+      <div class="clapper-row"><span>DIR.</span><span class="v">PATRIK ENGST</span></div>
+      <div class="clapper-title">NATÁČÍME. STAVÍME. ŘEŠÍME.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scrollbar" id="scrollbar"></div>
+
+<div class="hud">
+  <div class="timecode" id="timecode">00:00:00:00</div>
+  <div class="rec" id="recToggle" title="Klik pro přepnutí scény (DARK / LIGHT)">REC · BASE 2 BASE</div>
+</div>
+
+<nav>
+  <div class="logo"><span class="b">B</span>2B / BASE 2 BASE</div>
+  <ul>
+    <li><a href="#about" data-i="01">O nás</a></li>
+    <li><a href="#equipment" data-i="02">Vybavení</a></li>
+    <li><a href="#process" data-i="03">Proces</a></li>
+    <li><a href="#mapsec" data-i="04">Realizace</a></li>
+    <li><a href="#configurator" data-i="05">Konfigurátor</a></li>
+    <li><a href="#refs" data-i="06">Reference</a></li>
+    <li><a href="#contact" data-i="07">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="tagline">Zázemí pro vaši akci, kdekoli v ČR</div>
+    <h1>
+      <span class="line-1">Natáčíme.</span>
+      <span class="line-2">Stavíme.</span>
+      <span class="line-3">Řešíme.</span>
+    </h1>
+    <p class="description">Filmová natáčení, eventy, stavby, společenské i sportovní akce. Vy řeknete kde a kdy — my přivezeme stany, topení, světla, elektro a klidně i vodu. Po celé České republice.</p>
+
+    <div class="cta-row">
+      <a href="#contact" class="btn-primary">Pošli poptávku <span class="arr">→</span></a>
+      <a href="tel:+420608273325" class="btn-ghost">+420 608 273 325</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="big"><span class="accent">15</span>+</div><div class="lbl">Let na trhu</div></div>
+      <div class="stat"><div class="big"><span class="accent">1000</span>+</div><div class="lbl">Realizací</div></div>
+      <div class="stat"><div class="big">CELÁ <span class="accent">ČR</span></div><div class="lbl">Doprava kamkoliv</div></div>
+    </div>
+  </div>
+
+  <div class="scenes">
+    <span>Produkční stan</span>
+    <span>Maskérna</span>
+    <span>Karavany</span>
+  </div>
+
+  <div class="scroll-cue">SCROLL ↓</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>STANY · TOPENÍ · OSVĚTLENÍ · ELEKTRO · KLIMA · WATER · BASECAMP · GREEN FILMING · STANY · TOPENÍ · OSVĚTLENÍ · ELEKTRO · KLIMA · WATER · BASECAMP · GREEN FILMING · </span>
+    <span>STANY · TOPENÍ · OSVĚTLENÍ · ELEKTRO · KLIMA · WATER · BASECAMP · GREEN FILMING · STANY · TOPENÍ · OSVĚTLENÍ · ELEKTRO · KLIMA · WATER · BASECAMP · GREEN FILMING · </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">01 / 09</span><span class="line"></span><span>O nás</span><span>OD ROKU 2010</span></div>
+    <div class="grid">
+      <div class="body reveal delay-1">
+        <h2>Zázemí, <br>které <span class="accent">nikdy nespí</span></h2>
+        <p><strong>Base 2 Base</strong> zajišťuje kompletní zázemí pro filmová natáčení, eventy, stavby, společenské i sportovní akce po celé České republice. Stany, topení, osvětlení, elektro, vodu — prostě všechno, co potřebujete, aby vaše akce běžela jak hodinky.</p>
+        <p>15 let na trhu nás naučilo jedno — <strong>žádná akce není příliš velká, příliš rychlá ani příliš šílená</strong>. Veškeré vybavení je k dispozici v našem skladu ve Vysočanech, vždy po předchozí domluvě.</p>
+        <div class="perks">
+          <div>Kompletní servis</div>
+          <div>Doprava po celé ČR</div>
+          <div>Flexibilní termíny</div>
+          <div>15+ let zkušeností</div>
+        </div>
+      </div>
+      <div class="ba-slider reveal delay-2" id="baSlider">
+        <img class="before" src="https://images.pexels.com/photos/9376875/pexels-photo-9376875.jpeg?auto=compress&w=900&q=70" alt="Prázdná lokace">
+        <img class="after" src="https://images.pexels.com/photos/13812382/pexels-photo-13812382.jpeg?auto=compress&w=900&q=70" alt="Postavený basecamp">
+        <div class="label left">SCN · BEFORE</div>
+        <div class="label right">SCN · BASE 2 BASE</div>
+        <div class="handle" id="baHandle"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment" id="equipment">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">02 / 09</span><span class="line"></span><span>Vybavení</span><span>PŮJČOVNA · VYSOČANY</span></div>
+    <div class="intro">
+      <h2 class="reveal">Půjčte si <span class="accent">u nás</span></h2>
+      <p class="lede reveal delay-1">Vše dostupné v našem skladu ve Vysočanech po předchozí domluvě. <strong style="color:var(--text)">Klikni na kategorii</strong> pro technické specifikace.</p>
+    </div>
+
+    <div class="equip-grid" id="equipGrid">
+      <div class="equip-card reveal tilt" data-modal="cat1"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/13812382/pexels-photo-13812382.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 01</div><div class="icon"><svg viewBox="0 0 64 64"><path d="M4 52 L32 12 L60 52 Z"/><path d="M22 52 L32 32 L42 52"/><path d="M4 52 L60 52"/></svg></div><div><h3>Stany</h3><div class="desc">Party stany pro filmová natáčení a basecamp</div><div class="tags"><span>3×3</span><span>3×6</span><span>4×4</span><span>4×8</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-1 tilt" data-modal="cat2"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/36513643/pexels-photo-36513643.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 02</div><div class="icon"><svg viewBox="0 0 64 64"><rect x="6" y="22" width="52" height="6"/><rect x="6" y="38" width="52" height="6"/><path d="M12 28 L12 50"/><path d="M52 28 L52 50"/><path d="M20 44 L20 56"/><path d="M44 44 L44 56"/></svg></div><div><h3>Pivní sety</h3><div class="desc">Stoly, lavice, polštáře, ubrusy a židle</div><div class="tags"><span>Stoly</span><span>Lavice</span><span>Polštáře</span><span>Ubrusy</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-2 tilt" data-modal="cat3"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/1117132/pexels-photo-1117132.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 03</div><div class="icon"><svg viewBox="0 0 64 64"><path d="M20 14 L20 38 L44 38 L44 14"/><path d="M16 38 L48 38"/><path d="M20 38 L14 56"/><path d="M44 38 L50 56"/><path d="M24 14 L40 14"/></svg></div><div><h3>Režisérský nábytek</h3><div class="desc">Židle a stoly pro filmovou produkci</div><div class="tags"><span>Židle</span><span>Stoly</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-3 tilt" data-modal="cat4"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/10543176/pexels-photo-10543176.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 04</div><div class="icon"><svg viewBox="0 0 64 64"><path d="M20 50 C 18 40 28 38 26 28 C 24 18 34 16 32 6"/><path d="M34 50 C 32 40 42 38 40 28 C 38 18 48 16 46 6"/><circle cx="32" cy="54" r="3"/></svg></div><div><h3>Topení</h3><div class="desc">Vytápění pro natáčení v jakémkoliv počasí</div><div class="tags"><span>VAL6</span><span>15KW</span><span>30KW</span><span>120KW</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal tilt" data-modal="cat5"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/8088372/pexels-photo-8088372.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 05</div><div class="icon"><svg viewBox="0 0 64 64"><path d="M28 6 L20 32 L32 32 L24 58 L46 26 L34 26 L40 6 Z"/></svg></div><div><h3>Elektro</h3><div class="desc">Kompletní elektroinstalace a rozvody</div><div class="tags"><span>32A</span><span>64A</span><span>Rozvaděče</span><span>220V</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-1 tilt" data-modal="cat6"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/8088386/pexels-photo-8088386.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 06</div><div class="icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="28" r="10"/><path d="M32 4 L32 12"/><path d="M32 44 L32 52"/><path d="M12 28 L20 28"/><path d="M44 28 L52 28"/><path d="M18 14 L24 20"/><path d="M40 36 L46 42"/><path d="M18 42 L24 36"/><path d="M40 20 L46 14"/><rect x="24" y="50" width="16" height="8"/></svg></div><div><h3>Osvětlení</h3><div class="desc">LED a halogenové svítilny</div><div class="tags"><span>LED</span><span>Halogen</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-2 tilt" data-modal="cat7"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/8088376/pexels-photo-8088376.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 07</div><div class="icon"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="20"/><path d="M6 22 L58 22"/><path d="M14 20 L14 26"/><path d="M22 20 L22 26"/><path d="M30 20 L30 26"/><path d="M38 20 L38 26"/><path d="M46 20 L46 26"/><path d="M16 40 L14 54"/><path d="M32 40 L30 54"/><path d="M48 40 L46 54"/></svg></div><div><h3>Klimatizace</h3><div class="desc">Velké i malé klimatizační jednotky</div><div class="tags"><span>Velká</span><span>Malá</span></div></div><div class="open-cue">SPECS →</div></div>
+      <div class="equip-card reveal delay-3 tilt" data-modal="cat8"><div class="photo-bg" style="background-image:url('https://images.pexels.com/photos/8082533/pexels-photo-8082533.jpeg?auto=compress&w=900&q=60')"></div><div class="num">CAT 08</div><div class="icon"><svg viewBox="0 0 64 64"><rect x="10" y="14" width="20" height="36"/><rect x="34" y="14" width="20" height="36"/><circle cx="50" cy="34" r="2"/><path d="M14 14 L14 8"/><path d="M50 14 L50 8"/></svg></div><div><h3>Ostatní</h3><div class="desc">Paravány, maskérská zrcadla, popelníky, koše</div><div class="tags"><span>Paravány</span><span>Zrcadla</span><span>Popelníky</span><span>Koše</span></div></div><div class="open-cue">SPECS →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">03 / 09</span><span class="line"></span><span>Jak to běhá</span><span>PROCES · 5 SCÉN</span></div>
+    <div class="header">
+      <h2 class="reveal">Od zavolání po <span class="accent">poslední odjezd</span></h2>
+      <p class="lede reveal delay-1">Pět scén od první SMS produkčního po úklid lokace. Bez dramatu — jen jasný flow.</p>
+    </div>
+
+    <div class="proc-grid">
+      <div class="proc-step reveal">
+        <div class="num">01</div>
+        <div>
+          <div class="lbl">SCENE 01 · KICK-OFF</div>
+          <h4>Poptávka</h4>
+          <p>Pošleš základní info — typ akce, datum, lokalita, počet lidí. Do 24 hodin se ozveme s prvním odhadem rozsahu.</p>
+        </div>
+        <div class="arrow"></div>
+      </div>
+      <div class="proc-step reveal delay-1">
+        <div class="num">02</div>
+        <div>
+          <div class="lbl">SCENE 02 · RECCE</div>
+          <h4>Obhlídka</h4>
+          <p>Vyrážíme s lokejšrem na recce. Měříme přístupy, příjezdy, elektřinu, vodu. Zaneseme do plánu, co kde stojí.</p>
+        </div>
+        <div class="arrow"></div>
+      </div>
+      <div class="proc-step reveal delay-2">
+        <div class="num">03</div>
+        <div>
+          <div class="lbl">SCENE 03 · SET-UP</div>
+          <h4>Stavba</h4>
+          <p>Den před call timem (nebo dřív) přijíždíme s vybavením a stavíme. Stany, topení, světla, elektro, voda. Po nás je hotovo.</p>
+        </div>
+        <div class="arrow"></div>
+      </div>
+      <div class="proc-step reveal delay-3">
+        <div class="num">04</div>
+        <div>
+          <div class="lbl">SCENE 04 · ROLLING</div>
+          <h4>Akce</h4>
+          <p>Po dobu natáčení / eventu jsme stand-by. Když cokoliv selže — voda, kabel, klima — řešíme do 30 minut.</p>
+        </div>
+        <div class="arrow"></div>
+      </div>
+      <div class="proc-step reveal delay-4">
+        <div class="num">05</div>
+        <div>
+          <div class="lbl">SCENE 05 · WRAP</div>
+          <h4>Bourání</h4>
+          <p>Po wrapu balíme, odvážíme, třídíme odpad. Po nás zůstává čistá lokace — green filming není slogan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL -->
+<section class="special" id="special">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">04 / 09</span><span class="line"></span><span>Speciální služby</span><span>WATER · LOCATIONS</span></div>
+    <div class="header">
+      <h2 class="reveal"><span class="accent">Base-water</span> &amp; B-28</h2>
+      <p class="lede reveal delay-1">Mobilní vodní cisterny a zajištění záboru lokací pro natáčení i akce.</p>
+    </div>
+
+    <div class="grid">
+      <div class="special-card reveal">
+        <div class="visual-bg">W</div>
+        <div class="label">SERVICE / 01</div>
+        <h3>Base-water</h3>
+        <p class="body">Pronájem mobilních vodních cisteren s kompletním servisem pro filmová natáčení.</p>
+        <ul>
+          <li>Objem nádrže 2 000 litrů</li>
+          <li>Doprava po celé ČR</li>
+          <li>Kompletní servis a obsluha</li>
+          <li>Individuální kalkulace ceny</li>
+        </ul>
+      </div>
+      <div class="special-card reveal delay-1">
+        <div class="visual-bg">28</div>
+        <div class="label">SERVICE / 02</div>
+        <h3>B-28</h3>
+        <p class="body">Zajištění záboru vybrané lokality pro filmová natáčení a velké produkce.</p>
+        <ul>
+          <li>Zajištění lokace pro natáčení</li>
+          <li>Cena dle počtu značek a délky</li>
+          <li>Individuální přístup</li>
+          <li>Kalkulace na míru</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="mapsec" id="mapsec">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">05 / 09</span><span class="line"></span><span>Realizace</span><span>POKRYTÍ · CELÁ ČR</span></div>
+    <div class="header">
+      <h2 class="reveal">Natáčíme<br>po <span class="accent">celé republice</span></h2>
+    </div>
+
+    <div class="row">
+      <div class="map-svg reveal" id="mapWrap">
+        <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" id="czmap" style="width:100%;height:auto">
+          <path class="cz" data-r="praha" d="M340,205 L385,205 L390,225 L370,240 L345,235 L335,220 Z"/>
+          <path class="cz" data-r="stredocesky" d="M280,150 L420,150 L440,200 L420,260 L370,275 L300,265 L260,220 L255,180 Z M340,205 L385,205 L390,225 L370,240 L345,235 L335,220 Z" fill-rule="evenodd"/>
+          <path class="cz" data-r="jihocesky" d="M250,260 L370,275 L380,320 L350,360 L290,370 L230,340 L210,290 Z"/>
+          <path class="cz" data-r="plzensky" d="M120,180 L260,180 L255,220 L260,265 L210,290 L160,275 L100,250 L90,215 Z"/>
+          <path class="cz" data-r="karlovarsky" d="M70,140 L160,140 L160,180 L120,180 L90,215 L60,200 L50,170 Z"/>
+          <path class="cz" data-r="ustecky" d="M160,90 L290,95 L295,150 L280,150 L255,180 L160,180 L160,140 L150,115 Z"/>
+          <path class="cz" data-r="liberecky" d="M290,95 L370,90 L385,130 L370,150 L300,150 L295,150 Z"/>
+          <path class="cz" data-r="kralovehradecky" d="M370,90 L460,100 L465,150 L440,180 L385,170 L385,130 L370,150 Z"/>
+          <path class="cz" data-r="pardubicky" d="M440,160 L520,160 L530,210 L500,235 L440,225 L420,200 Z"/>
+          <path class="cz" data-r="vysocina" d="M420,225 L480,235 L500,275 L470,310 L400,310 L380,275 Z"/>
+          <path class="cz" data-r="jihomoravsky" d="M470,310 L580,310 L610,355 L580,400 L500,410 L420,375 L400,330 Z"/>
+          <path class="cz" data-r="olomoucky" d="M500,200 L600,210 L620,260 L580,285 L530,275 L510,240 Z"/>
+          <path class="cz" data-r="zlinsky" d="M580,285 L660,290 L680,340 L620,365 L580,340 L575,310 Z"/>
+          <path class="cz" data-r="moravskoslezsky" d="M600,180 L720,170 L750,220 L720,265 L660,280 L620,260 L600,210 Z"/>
+          <circle class="pin" cx="365" cy="225" r="6" data-r="praha"/>
+          <circle class="pin" cx="320" cy="210" r="6" data-r="stredocesky"/>
+          <circle class="pin" cx="290" cy="320" r="6" data-r="jihocesky"/>
+          <circle class="pin" cx="180" cy="240" r="6" data-r="plzensky"/>
+          <circle class="pin" cx="105" cy="175" r="6" data-r="karlovarsky"/>
+          <circle class="pin" cx="230" cy="135" r="6" data-r="ustecky"/>
+          <circle class="pin" cx="345" cy="125" r="6" data-r="liberecky"/>
+          <circle class="pin" cx="420" cy="135" r="6" data-r="kralovehradecky"/>
+          <circle class="pin" cx="475" cy="195" r="6" data-r="pardubicky"/>
+          <circle class="pin" cx="440" cy="275" r="6" data-r="vysocina"/>
+          <circle class="pin" cx="510" cy="365" r="6" data-r="jihomoravsky"/>
+          <circle class="pin" cx="565" cy="245" r="6" data-r="olomoucky"/>
+          <circle class="pin" cx="625" cy="325" r="6" data-r="zlinsky"/>
+          <circle class="pin" cx="660" cy="225" r="6" data-r="moravskoslezsky"/>
+        </svg>
+      </div>
+
+      <div class="map-side reveal delay-1">
+        <div class="tag-lbl">Vyber kraj</div>
+        <h3 id="regionTitle">Celá ČR</h3>
+        <div class="desc" id="regionDesc">Najedeš myší na mapu nebo vybereš kraj v seznamu. Ukážeme typ produkce, který v daném regionu nejčastěji obsluhujeme.</div>
+        <div class="list" id="regionList"></div>
+        <div class="stats">
+          <div><div class="big">14</div><div class="lbl">Krajů ČR</div></div>
+          <div><div class="big">1000+</div><div class="lbl">Realizací</div></div>
+          <div><div class="big">24/7</div><div class="lbl">Pohotovost</div></div>
+          <div><div class="big">&lt;48h</div><div class="lbl">Mobilizace</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section class="configurator" id="configurator">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">06 / 09</span><span class="line"></span><span>Konfigurátor</span><span>SESTAV BASECAMP</span></div>
+    <div class="header">
+      <h2 class="reveal">Sestav si <span class="accent">basecamp</span></h2>
+      <p class="lede reveal delay-1">Klikni na položky, které potřebuješ. Spočítáme orientační kapacitu, výkon a požadavky. Není to závazná nabídka — slouží k rychlému odhadu.</p>
+    </div>
+
+    <div class="row">
+      <div class="cfg-options reveal" id="cfgOptions">
+        <label data-cap="20" data-power="0" data-vol="9"><input type="checkbox"><span class="name">Stan 3×3</span><span class="price">+20 míst</span></label>
+        <label data-cap="50" data-power="0" data-vol="18"><input type="checkbox"><span class="name">Stan 3×6</span><span class="price">+50 míst</span></label>
+        <label data-cap="60" data-power="0" data-vol="16"><input type="checkbox"><span class="name">Stan 4×4</span><span class="price">+60 míst</span></label>
+        <label data-cap="120" data-power="0" data-vol="32"><input type="checkbox"><span class="name">Stan 4×8</span><span class="price">+120 míst</span></label>
+        <label data-cap="0" data-power="15" data-vol="0"><input type="checkbox"><span class="name">Topení 15 kW</span><span class="price">elektro</span></label>
+        <label data-cap="0" data-power="30" data-vol="0"><input type="checkbox"><span class="name">Topení 30 kW</span><span class="price">propan</span></label>
+        <label data-cap="0" data-power="120" data-vol="0"><input type="checkbox"><span class="name">Topení 120 kW</span><span class="price">nafta</span></label>
+        <label data-cap="0" data-power="0" data-vol="0" data-water="2000"><input type="checkbox"><span class="name">Base-water 2000 L</span><span class="price">cisterna</span></label>
+        <label data-cap="0" data-power="32" data-vol="0"><input type="checkbox"><span class="name">Elektro 32 A</span><span class="price">rozvody</span></label>
+        <label data-cap="0" data-power="64" data-vol="0"><input type="checkbox"><span class="name">Elektro 64 A</span><span class="price">rozvody</span></label>
+        <label data-cap="0" data-power="6" data-vol="0"><input type="checkbox"><span class="name">LED osvětlení</span><span class="price">sety</span></label>
+        <label data-cap="0" data-power="0" data-vol="0" data-clima="1"><input type="checkbox"><span class="name">Klimatizace</span><span class="price">jednotka</span></label>
+      </div>
+
+      <div class="cfg-summary reveal delay-1">
+        <div class="tag-lbl">● BASECAMP CONFIG</div>
+        <h3>Tvůj setup</h3>
+        <div class="stat-row"><span class="lbl">Kapacita</span><span class="val acc" id="cfgCap">0 osob</span></div>
+        <div class="stat-row"><span class="lbl">Odhad. plocha</span><span class="val" id="cfgArea">0 m²</span></div>
+        <div class="stat-row"><span class="lbl">Příkon</span><span class="val" id="cfgPower">0 kW</span></div>
+        <div class="stat-row"><span class="lbl">Voda</span><span class="val" id="cfgWater">— L</span></div>
+        <div class="stat-row"><span class="lbl">Klimatizace</span><span class="val" id="cfgClima">—</span></div>
+        <div class="stat-row"><span class="lbl">Vybrané položky</span><span class="val acc" id="cfgCount">0</span></div>
+        <a class="send" href="#contact" id="cfgSend">Poslat výběr produkčnímu →</a>
+        <div class="note">⚠ Orientační. Reálná kalkulace závisí na lokaci, ročním období a délce.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GREEN -->
+<section class="green" id="green">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">07 / 09</span><span class="line"></span><span>Green filming</span><span>ECO · 100%</span></div>
+    <div class="lead">
+      <h2 class="reveal">Odvoz odpadu<br>&amp; <span class="accent">ekologický</span> provoz</h2>
+      <div class="body reveal delay-1">
+        <p>Natáčení nemusí znamenat chaos a hory odpadu. Zajistíme kompletní odvoz a třídění odpadu přímo na lokaci — protože i filmový set může být zodpovědný k planetě.</p>
+        <p>Podporujeme principy green filmingu a pomáháme produkcím minimalizovat ekologickou stopu. Třídíme, recyklujeme a staráme se o to, aby po nás zůstala jen dobře natočená scéna.</p>
+      </div>
+    </div>
+
+    <div class="three">
+      <div class="point reveal"><div class="num">01</div><h4>Odvoz &amp; třídění odpadu na lokaci</h4><p>Plast, papír, sklo, bio — třídíme dle platných ekologických standardů přímo na místě natáčení.</p></div>
+      <div class="point reveal delay-1"><div class="num">02</div><h4>Podpora green filmingu</h4><p>Spolupracujeme s produkcemi na minimalizaci ekologické stopy — od plánování po úklid.</p></div>
+      <div class="point reveal delay-2"><div class="num">03</div><h4>Minimalizace odpadů</h4><p>Cílem je co nejmenší objem odpadu. Recyklace, opětovné použití materiálů a zodpovědný přístup.</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><div class="big">100%</div><div class="lbl">Třídění odpadu</div></div>
+      <div class="stat reveal delay-1"><div class="big">0</div><div class="lbl">Odpad na skládku</div></div>
+      <div class="stat reveal delay-2"><div class="big">ECO</div><div class="lbl">Certifikovaný provoz</div></div>
+      <div class="stat reveal delay-3"><div class="big">24/7</div><div class="lbl">Svoz z lokace</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">08 / 09</span><span class="line"></span><span>Fotogalerie</span></div>
+    <div class="header">
+      <h2 class="reveal">Z našich <span class="accent">realizací</span></h2>
+      <div class="nav-text reveal delay-1"><span class="dot"></span>DRAG TO EXPLORE · CLICK TO ZOOM · 08 FRAMES</div>
+    </div>
+
+    <div class="dragroll">
+      <div class="dragroll-track" id="dragroll">
+        <div class="dragroll-item lb-trigger" data-lb="0"><span class="scene-num">01</span><img src="https://images.pexels.com/photos/13812382/pexels-photo-13812382.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>BASECAMP Z DRONU</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="1"><span class="scene-num">02</span><img src="https://images.pexels.com/photos/13812362/pexels-photo-13812362.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>PRODUKČNÍ STAN</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="2"><span class="scene-num">03</span><img src="https://images.pexels.com/photos/13812367/pexels-photo-13812367.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>HOLDING AREA</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="3"><span class="scene-num">04</span><img src="https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>MASKÉRNA</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="4"><span class="scene-num">05</span><img src="https://images.pexels.com/photos/14945290/pexels-photo-14945290.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>KARAVANY</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="5"><span class="scene-num">06</span><img src="https://images.pexels.com/photos/8088372/pexels-photo-8088372.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>FILMOVÝ ŠTÁB</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="6"><span class="scene-num">07</span><img src="https://images.pexels.com/photos/8088386/pexels-photo-8088386.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>OSVĚTLENÍ</span><span class="red">● 24fps</span></div></div>
+        <div class="dragroll-item lb-trigger" data-lb="7"><span class="scene-num">08</span><img src="https://images.pexels.com/photos/13812372/pexels-photo-13812372.jpeg?auto=compress&w=1000&q=70" alt=""><div class="zoom-cue">⊕ ZOOM</div><div class="caption"><span>BASECAMP NIGHT</span><span class="red">● 24fps</span></div></div>
+      </div>
+      <div class="dragroll-hint">DRAG · SWIPE · SCROLL · CLICK TO ZOOM</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFS -->
+<section class="refs" id="refs">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">09 / 09</span><span class="line"></span><span>Reference</span><span>S KÝM JSME NATÁČELI</span></div>
+    <div class="header">
+      <h2 class="reveal">Hráli jsme<br>s <span class="accent">nejlepšími</span></h2>
+      <p class="lede reveal delay-1">Filmové produkce, eventové agentury, výstavy, sport — všichni mají jedno společné: potřebovali zázemí. Tady jsou některé z žánrů a typů zakázek, které procházejí naším skladem.</p>
+    </div>
+  </div>
+
+  <div class="logo-strip">
+    <div class="logo-track">
+      <span>FEATURE FILM · TV SERIES · COMMERCIAL · MUSIC VIDEO · DOCUMENTARY · STREAMING · BRANDED CONTENT · STAGE PROD · LIVE EVENT · SPORT BROADCAST · </span>
+      <span>FEATURE FILM · TV SERIES · COMMERCIAL · MUSIC VIDEO · DOCUMENTARY · STREAMING · BRANDED CONTENT · STAGE PROD · LIVE EVENT · SPORT BROADCAST · </span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="ref-quotes">
+      <div class="ref-quote reveal">
+        <p>Postavili nám maskérnu a holding area na louce uprostřed ničeho. Ráno tam byla jen tráva, do call timu plnohodnotný basecamp pro 80 lidí.</p>
+        <div class="author"><strong>PRODUCTION MANAGER</strong>Mezinárodní feature film · Krkonoše</div>
+      </div>
+      <div class="ref-quote reveal delay-1">
+        <p>Když nám v noci spadlo topení v hlavním stanu, ráno bylo nahrazené a my jsme točili dál. Sound asistent ani nezaregistroval že se něco dělo.</p>
+        <div class="author"><strong>1ST AD</strong>TV seriál · Vysočina</div>
+      </div>
+      <div class="ref-quote reveal delay-2">
+        <p>Base-water cisterna se otevírala pětkrát denně pro caterink, sprchy i pro umělecké efekty. Bez nich bychom natáčení v tom prachu nedotáhli.</p>
+        <div class="author"><strong>UNIT MANAGER</strong>Reklamní spot · Moravský kras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="row">
+      <div>
+        <div class="section-meta reveal"><span class="num">FAQ</span><span class="line"></span><span>Časté dotazy</span></div>
+        <h2 class="reveal">Než se <span class="accent">zeptáš</span></h2>
+        <p class="lede reveal delay-1">Devět věcí, na které se nás produkční manažeři ptají nejčastěji. Pokud tvůj dotaz není mezi nimi — pošli ho rovnou.</p>
+      </div>
+
+      <div class="faq-list reveal delay-1" id="faqList">
+        <div class="faq-item"><button>Jak rychle dorazíte na lokaci? <span class="plus">+</span></button><div class="ans"><p>Standardní mobilizace do <strong style="color:var(--text)">48 hodin</strong> pro běžné objednávky. Pro emergency případy (vypadlé topení, voda) jezdíme v rámci Prahy a okolí do 4 hodin, do regionů ČR do 12 hodin. Sklad je ve Vysočanech, doprava po celé republice.</p></div></div>
+        <div class="faq-item"><button>S kým konkrétně jednám? <span class="plus">+</span></button><div class="ans"><p>Patrik Engst — zakladatel a kontaktní osoba pro produkce. Volej rovnou +420 608 273 325 nebo piš na hello@filmhunters.cz. Pro logistiku a technické detaily se na recce přidá tým ze skladu ve Vysočanech.</p></div></div>
+        <div class="faq-item"><button>Co když potřebujeme něco mimo standardní nabídku? <span class="plus">+</span></button><div class="ans"><p>Specials řešíme individuálně. Base-water (cisterny), B-28 (zábor lokací), netradiční rozměry stanů, custom design holding area, dlouhodobé pronájmy — vše dle kalkulace na míru. Domluvíme se telefonicky během prvního recce.</p></div></div>
+        <div class="faq-item"><button>Jak je to s elektřinou? Potřebujeme připojení? <span class="plus">+</span></button><div class="ans"><p>Pro malé sety lze využít stávající připojení 220V. Pro full basecamp obvykle dovážíme generátor + kompletní třífázový rozvod (32A / 64A CEE), revize, rozvaděče, kabelové mosty. Specifikujeme po recce — záleží na celkovém příkonu.</p></div></div>
+        <div class="faq-item"><button>Co s odpadem po wrapu? <span class="plus">+</span></button><div class="ans"><p>Třídíme přímo na lokaci — plast, papír, sklo, bio — a odvážíme. Cíl je <strong style="color:var(--text)">0 odpadu na skládku</strong>. Pracujeme v souladu s green filming standardy. Reportujeme objem a způsob nakládání pro tvůj sustainability report.</p></div></div>
+        <div class="faq-item"><button>Zima, déšť, blátivá louka — zvládnete to? <span class="plus">+</span></button><div class="ans"><p>Stany jsou 6-hexagon aluminium s 300 g/m² UV-stabilizovaným polyesterem — odolávají větru a srážkám. Pro zimu vytápíme VAL6 (infračervený diesel, tichý, bez kondenzace) nebo nafta heatery 120 kW. Pro blátivé terény vozíme podlahové dílce a kabelové mosty.</p></div></div>
+        <div class="faq-item"><button>Můžeme si stany / nábytek označit logem produkce? <span class="plus">+</span></button><div class="ans"><p>Reklamní potisk na zakázku — banner, samolepky, custom branding na stany i mobiliář. Domluvíme s grafikem produkce výrobu, do 5–7 dní hotovo.</p></div></div>
+        <div class="faq-item"><button>Jaká je minimální / maximální velikost zakázky? <span class="plus">+</span></button><div class="ans"><p>Bereme od jednodenního pronájmu jednoho stanu po měsíční mezinárodní produkce s 50+ položkami. Žádná akce není příliš velká, příliš rychlá ani příliš šílená.</p></div></div>
+        <div class="faq-item"><button>Účetnictví, fakturace, DPH? <span class="plus">+</span></button><div class="ans"><p>Base 2 Base s.r.o., IČO: 04174356, DIČ: CZ04174356 — plátci DPH. Standardní faktura 14 dní splatnost, pro velké produkce dohodneme zálohu. Vystavujeme i v EN pro mezinárodní účetnictví.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-meta reveal"><span class="num">END / SCN</span><span class="line"></span><span>Kontakt</span><span>HELLO@FILMHUNTERS.CZ</span></div>
+    <div class="top">
+      <h2 class="reveal">Pojďme<br><span class="accent">spolupracovat</span></h2>
+      <p class="lede reveal delay-1">Máte natáčení, event nebo akci? Ozvěte se — vyřešíme to za vás. Od stanu po cisternu, od Prahy po Šumavu.</p>
+    </div>
+
+    <div class="grid">
+      <div class="info">
+        <div class="row reveal"><div class="lbl">Adresa</div><div class="val">Šimáčkova 1379/4, Holešovice<br>170 00 Praha</div></div>
+        <div class="row reveal delay-1"><div class="lbl">Kontaktní osoba</div><div class="val"><strong>Patrik Engst</strong></div></div>
+        <div class="row reveal delay-1"><div class="lbl">Telefon</div><div class="val"><a href="tel:+420608273325">+420 608 273 325</a></div></div>
+        <div class="row reveal delay-2"><div class="lbl">E-mail</div><div class="val"><a href="mailto:hello@filmhunters.cz">hello@filmhunters.cz</a></div></div>
+        <div class="row reveal delay-2"><div class="lbl">Firma</div><div class="val">Base 2 Base s.r.o.<br><span class="meta">IČO: 04174356 · DIČ: CZ04174356</span></div></div>
+        <div class="row reveal delay-3"><div class="lbl">Sklad</div><div class="val">Vysočany<br><span class="meta">Otevřeno po předchozí domluvě</span></div></div>
+      </div>
+
+      <form class="form reveal delay-1" id="contactForm">
+        <div class="label">FORMULÁŘ</div>
+        <h3>Napište nám</h3>
+        <p>Vyplňte formulář a ozveme se vám co nejdříve.</p>
+        <div class="row">
+          <input type="text" placeholder="Jméno a příjmení" required>
+          <input type="email" placeholder="E-mail" required>
+        </div>
+        <div class="row">
+          <input type="tel" placeholder="Telefon">
+          <select>
+            <option>Typ akce</option>
+            <option>Filmové natáčení</option>
+            <option>Event</option>
+            <option>Stavba</option>
+            <option>Sportovní akce</option>
+            <option>Jiné</option>
+          </select>
+        </div>
+        <textarea id="msgField" placeholder="Zpráva" required></textarea>
+        <button type="submit">Odeslat zprávu <span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="left">
+      <div class="big">BASE <span class="accent">2</span> BASE</div>
+      <div class="copy">© 2025 Base 2 Base s.r.o. · Všechna práva vyhrazena</div>
+    </div>
+    <div class="right">
+      <div class="acc">●  END OF REEL</div>
+      <div>FRAME 24 / 24</div>
+      <div>NATÁČÍME. STAVÍME. ŘEŠÍME.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-header"><div class="tag" id="modalTag"></div><img id="modalImg" src="" alt=""><h2 id="modalTitle"></h2></div>
+    <div class="modal-body">
+      <p class="lead" id="modalLead"></p>
+      <h3>Technické specifikace</h3>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <h3>Varianty / parametry</h3>
+      <div class="modal-variants" id="modalVariants"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <button class="lb-nav lb-next" id="lbNext">›</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-info"><span id="lbCaption"></span><span class="red" id="lbCounter"></span></div>
+</div>
+
+<script>
+// ============ EQUIPMENT DATA ============
+const EQ = {
+  cat1:{tag:"CAT 01 · STANY",title:"Party stany",img:"https://images.pexels.com/photos/13812382/pexels-photo-13812382.jpeg?auto=compress&w=1400&q=70",
+    lead:"Profesionální nůžkové party stany s rychlou montáží — bez nářadí během minut. Aluminiová hexagonální konstrukce, polyester 300 g/m² s UV stabilizací. Vhodné pro filmový basecamp, holding area, maskérnu, jídelnu nebo zázemí pro štáb.",
+    specs:[["Konstrukce","6-hex AL"],["Tloušťka AL","2,5 mm"],["Síla nohou","57 mm"],["Materiál střechy","Polyester 300 g/m²"],["UV stabilizace","Ano"],["Montáž","Bez nářadí · 5 min"]],
+    variants:[{n:"3×3",p:"9 m² · 20 osob"},{n:"3×6",p:"18 m² · 50 osob"},{n:"4×4",p:"16 m² · 60 osob"},{n:"4×8",p:"32 m² · 120 osob"}]},
+  cat2:{tag:"CAT 02 · PIVNÍ SETY",title:"Pivní sety",img:"https://images.pexels.com/photos/36513643/pexels-photo-36513643.jpeg?auto=compress&w=1400&q=70",
+    lead:"Sestavy stolů, lavic a doplňků pro štábní jídelny, holding area i eventy. Skládací, transportabilní, plně modulární.",
+    specs:[["Délka stolu","220 cm"],["Šířka","50 / 70 cm"],["Kapacita lavice","4 osoby"],["Materiál","Dřevo · ocel"],["Skládací","Ano"],["Stohovatelné","Ano"]],
+    variants:[{n:"Stoly",p:"220 × 50 cm"},{n:"Lavice",p:"220 × 25 cm"},{n:"Polštáře",p:"4× 220 cm"},{n:"Ubrusy",p:"bílé/textil"}]},
+  cat3:{tag:"CAT 03 · NÁBYTEK",title:"Režisérský nábytek",img:"https://images.pexels.com/photos/1117132/pexels-photo-1117132.jpeg?auto=compress&w=1400&q=70",
+    lead:"Klasické skládací režisérské židle s plátnem, video village stoly. Vše skladné, přenosné, pro venkovní i interiérové použití.",
+    specs:[["Židle výška","85 / 110 cm"],["Materiál","Dřevo + plátno"],["Skládací","Ano"],["Nosnost","120 kg"],["Stůl rozměr","120 × 60 cm"],["Tisk loga","Na zakázku"]],
+    variants:[{n:"Židle nízká",p:"85 cm · klasik"},{n:"Židle vysoká",p:"110 cm · DIR"},{n:"Stůl VV",p:"120 × 60"},{n:"Set 4+1",p:"komplet"}]},
+  cat4:{tag:"CAT 04 · TOPENÍ",title:"Topení",img:"https://images.pexels.com/photos/10543176/pexels-photo-10543176.jpeg?auto=compress&w=1400&q=70",
+    lead:"Vytápíme stany, sklady a outdoor sety od jara do zimy. VAL6 infračervené naftové ohřívače pro tichý, čistý provoz bez kondenzace; propan a nafta dle požadavku produkce.",
+    specs:[["VAL6 výkon","107 200 BTU / 31 kW"],["VAL6 nádrž","57 l (15 gal)"],["Doba provozu","až 20 h"],["Termostat","Vestavěný"],["Předehřev paliva","Ano (zima)"],["Hlučnost","Tichý chod"]],
+    variants:[{n:"VAL6",p:"infra · diesel"},{n:"15 kW",p:"elektro"},{n:"30 kW",p:"propan"},{n:"120 kW",p:"nafta"}]},
+  cat5:{tag:"CAT 05 · ELEKTRO",title:"Elektro",img:"https://images.pexels.com/photos/8088372/pexels-photo-8088372.jpeg?auto=compress&w=1400&q=70",
+    lead:"Kompletní silnoproudé rozvody pro filmový set: rozvaděče, distribuce 32A / 64A CEE, 220V dílčí sety, kabeláž s mosty pro pojezdy.",
+    specs:[["CEE rozvod","32 A · 64 A"],["Napětí","230 / 400 V"],["Rozvaděče","CEE třífáz."],["Délky kabelů","5–50 m"],["Kabelové mosty","Ano"],["Revize","Platné"]],
+    variants:[{n:"32 A kabely",p:"5/10/25 m"},{n:"64 A kabely",p:"10/25/50 m"},{n:"Rozvaděče",p:"3F CEE"},{n:"220V sety",p:"prodlužky"}]},
+  cat6:{tag:"CAT 06 · OSVĚTLENÍ",title:"Osvětlení",img:"https://images.pexels.com/photos/8088386/pexels-photo-8088386.jpeg?auto=compress&w=1400&q=70",
+    lead:"Nasvícení basecampu, parkoviště, holding area, jídelny. LED panely pro úspornější provoz, halogen pro masivní pokrytí.",
+    specs:[["LED panel","100–200 W"],["Halogen","500 / 1000 W"],["Napájení","230 V / 400 V"],["Stativy","až 4 m"],["IP","65 (venkovní)"],["DMX","Dle dohody"]],
+    variants:[{n:"LED",p:"úsporné · cool/warm"},{n:"Halogen",p:"masivní pokrytí"}]},
+  cat7:{tag:"CAT 07 · KLIMATIZACE",title:"Klimatizace",img:"https://images.pexels.com/photos/8088376/pexels-photo-8088376.jpeg?auto=compress&w=1400&q=70",
+    lead:"Mobilní klimatizační jednotky pro letní natáčení — stany, kostýmy, maskérna. Velká jednotka pro plochy nad 50 m², malá pro menší prostory.",
+    specs:[["Velká jednotka","12 kW chlazení"],["Malá jednotka","3,5 kW chlazení"],["Plocha velká","až 100 m²"],["Plocha malá","až 25 m²"],["Napájení","230 / 400 V"],["Hadice","Flexi 250 mm"]],
+    variants:[{n:"Velká jednotka",p:"12 kW · do 100 m²"},{n:"Malá jednotka",p:"3,5 kW · do 25 m²"}]},
+  cat8:{tag:"CAT 08 · OSTATNÍ",title:"Ostatní vybavení",img:"https://images.pexels.com/photos/8082533/pexels-photo-8082533.jpeg?auto=compress&w=1400&q=70",
+    lead:"Doplňky pro každý profesionální basecamp — paravány do maskérny, zrcadla s nasvícením, popelníky, koše, drobné praktické vybavení.",
+    specs:[["Paraván","3-dílný · 180 cm"],["Zrcadlo","60 × 80 cm s LED"],["Popelník","Ocel · stojan"],["Koše","60 / 120 L"],["Doprava","Vše skladem"],["Doplňky","Na vyžádání"]],
+    variants:[{n:"Paravány",p:"3-dílné"},{n:"Zrcadla",p:"LED maskérská"},{n:"Popelníky",p:"stojanové"},{n:"Koše",p:"třídění odpadu"}]}
+};
+
+const REG = {
+  praha:{n:"Praha",d:"Centrála a sklad ve Vysočanech. Nejintenzivnější region — denní zásahy, dokončovací sety, krátkodobé natáčení."},
+  stredocesky:{n:"Středočeský kraj",d:"Dosah do 60 minut ze skladu. Velké backloty, historické lokace (zámky, vesnice), víkendové eventy."},
+  jihocesky:{n:"Jihočeský kraj",d:"Šumava, Třeboňsko, hraniční lokace. Lesní basecampy, sportovní akce, festivaly."},
+  plzensky:{n:"Plzeňský kraj",d:"Český les, brdské lokace, industriální backloty. Časté vícetýdenní produkce."},
+  karlovarsky:{n:"Karlovarský kraj",d:"Festival Karlovy Vary, lázeňské natáčení, horské lokace. Krátké intenzivní zásahy."},
+  ustecky:{n:"Ústecký kraj",d:"Krušné hory, povrchové doly, post-apokalyptické sety. Extrémní logistika."},
+  liberecky:{n:"Liberecký kraj",d:"Jizerky, Český ráj — skalní města, lesní setting. Horské podmínky, vytápění zásadní."},
+  kralovehradecky:{n:"Královéhradecký kraj",d:"Krkonoše, Adršpach. Zimní produkce, sportovní akce, vysokohorské podmínky."},
+  pardubicky:{n:"Pardubický kraj",d:"Železné hory, Pardubice — eventy, sportovní akce, dostihové dráhy."},
+  vysocina:{n:"Vysočina",d:"Vysočinské krajiny, klidné backloty, longplay produkce. Dobré středisko pro multi-day natáčení."},
+  jihomoravsky:{n:"Jihomoravský kraj",d:"Brno, Pálava, Lednicko-valtický areál. Letní intenzita, vinařské eventy, festivaly."},
+  olomoucky:{n:"Olomoucký kraj",d:"Jeseníky, historické centrum Olomouce. Hraniční dosah z Vysočan — možná noclehářská základna."},
+  zlinsky:{n:"Zlínský kraj",d:"Beskydy, Valašsko. Lokality s lokálním koloritem, dobové sety."},
+  moravskoslezsky:{n:"Moravskoslezský kraj",d:"Ostravsko — industriální backloty, brownfieldy. Velké hi-impact produkce."}
+};
+
+// CLAPPER
+setTimeout(()=>{document.getElementById('clapper').classList.add('gone')},2400);
+
+// TIMECODE
+const tc=document.getElementById('timecode');const start=Date.now();
+function pad(n){return String(n).padStart(2,'0')}
+setInterval(()=>{const ms=Date.now()-start;const t=Math.floor(ms/1000);const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60,f=Math.floor((ms%1000)/(1000/24));tc.textContent=`${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`},40);
+
+// SCROLLBAR
+const sb=document.getElementById('scrollbar');
+window.addEventListener('scroll',()=>{const d=document.documentElement;sb.style.width=((d.scrollTop)/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
+
+// REVEAL
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// CURSOR LIGHT
+const cl=document.getElementById('cursorLight');let cx=0,cy=0,tx=0,ty=0;
+window.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){cx+=(tx-cx)*0.08;cy+=(ty-cy)*0.08;cl.style.left=cx+'px';cl.style.top=cy+'px';requestAnimationFrame(loop)})();
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const href=a.getAttribute('href');if(href==='#')return;const t=document.querySelector(href);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+
+// BEFORE/AFTER
+const baSlider=document.getElementById('baSlider');
+const baHandle=document.getElementById('baHandle');
+const baAfter=baSlider.querySelector('.after');
+function baSet(p){p=Math.max(2,Math.min(98,p));baHandle.style.left=p+'%';baAfter.style.clipPath=`inset(0 0 0 ${p}%)`}
+function baMove(x){const r=baSlider.getBoundingClientRect();baSet(((x-r.left)/r.width)*100)}
+let baDragging=false;
+baSlider.addEventListener('mousedown',e=>{baDragging=true;baMove(e.clientX)});
+baSlider.addEventListener('touchstart',e=>{baDragging=true;baMove(e.touches[0].clientX)},{passive:true});
+window.addEventListener('mousemove',e=>{if(baDragging)baMove(e.clientX)});
+window.addEventListener('touchmove',e=>{if(baDragging)baMove(e.touches[0].clientX)},{passive:true});
+window.addEventListener('mouseup',()=>baDragging=false);
+window.addEventListener('touchend',()=>baDragging=false);
+baSlider.addEventListener('mousemove',e=>{if(!baDragging){const r=baSlider.getBoundingClientRect();baSet(((e.clientX-r.left)/r.width)*100)}});
+
+// MODAL
+const modalOverlay=document.getElementById('modalOverlay');
+function openModal(key){const d=EQ[key];if(!d)return;
+  document.getElementById('modalTag').textContent=d.tag;
+  document.getElementById('modalTitle').textContent=d.title;
+  document.getElementById('modalImg').src=d.img;
+  document.getElementById('modalLead').textContent=d.lead;
+  document.getElementById('modalSpecs').innerHTML=d.specs.map(s=>`<div class="row"><span class="lbl">${s[0]}</span><span class="val">${s[1]}</span></div>`).join('');
+  document.getElementById('modalVariants').innerHTML=d.variants.map(v=>`<div><strong>${v.n}</strong>${v.p}</div>`).join('');
+  modalOverlay.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){modalOverlay.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.equip-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.equip-card'))openModal(c.dataset.modal)}));
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modalOverlay.addEventListener('click',e=>{if(e.target===modalOverlay)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLB()}});
+
+// MAP
+const list=document.getElementById('regionList');
+const regionTitle=document.getElementById('regionTitle');
+const regionDesc=document.getElementById('regionDesc');
+const sortedRegs=Object.entries(REG);
+list.innerHTML=sortedRegs.map(([k,v],i)=>`<div class="row-item" data-r="${k}"><span class="name">${v.n}</span><span class="num">REG ${pad(i+1)}</span></div>`).join('');
+function setRegion(k){
+  document.querySelectorAll('#czmap path.cz, #regionList .row-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll(`#czmap path.cz[data-r="${k}"], #regionList .row-item[data-r="${k}"]`).forEach(el=>el.classList.add('active'));
+  regionTitle.textContent=REG[k].n;regionDesc.textContent=REG[k].d;
+}
+document.querySelectorAll('#czmap path.cz, #czmap circle.pin').forEach(p=>{
+  p.addEventListener('mouseenter',()=>setRegion(p.dataset.r));
+  p.addEventListener('click',()=>setRegion(p.dataset.r));
+});
+document.querySelectorAll('#regionList .row-item').forEach(r=>r.addEventListener('click',()=>setRegion(r.dataset.r)));
+
+// CONFIGURATOR
+const cfgOpts=document.querySelectorAll('#cfgOptions label');
+const cfgCap=document.getElementById('cfgCap');
+const cfgArea=document.getElementById('cfgArea');
+const cfgPower=document.getElementById('cfgPower');
+const cfgWater=document.getElementById('cfgWater');
+const cfgClima=document.getElementById('cfgClima');
+const cfgCount=document.getElementById('cfgCount');
+const cfgSend=document.getElementById('cfgSend');
+function recalc(){
+  let cap=0,power=0,vol=0,water=0,clima=0,count=0;const picked=[];
+  cfgOpts.forEach(l=>{const i=l.querySelector('input');if(i.checked){
+    cap+=+l.dataset.cap;power+=+l.dataset.power;vol+=+l.dataset.vol;
+    water+=+(l.dataset.water||0);clima+=+(l.dataset.clima||0);count++;
+    picked.push(l.querySelector('.name').textContent);
+    l.classList.add('checked');
+  }else l.classList.remove('checked')});
+  cfgCap.textContent=cap+' osob';
+  cfgArea.textContent=vol+' m²';
+  cfgPower.textContent=power+' kW';
+  cfgWater.textContent=water?water+' L':'—';
+  cfgClima.textContent=clima?'Ano · '+clima+'×':'—';
+  cfgCount.textContent=count;
+  // pre-fill contact form msg
+  if(window.cfgPickedItems!==undefined){
+    const msg=document.getElementById('msgField');
+    if(picked.length){
+      msg.value=`Poptávka basecampu — vybrané položky:\n- ${picked.join('\n- ')}\n\nOrientační: ${cap} osob, ${vol} m², ${power} kW${water?', '+water+' L vody':''}.`;
+    }
+  }
+}
+window.cfgPickedItems=true;
+cfgOpts.forEach(l=>{l.addEventListener('click',e=>{const i=l.querySelector('input');if(e.target!==i)i.checked=!i.checked;recalc()})});
+
+// DRAGROLL
+const dr=document.getElementById('dragroll');
+let drDown=false,drStartX=0,drStartScroll=0,drVel=0,drLastX=0,drLastT=0,drMoved=false;
+dr.addEventListener('mousedown',e=>{drDown=true;drMoved=false;dr.classList.add('dragging');drStartX=e.pageX;drStartScroll=dr.scrollLeft;drLastX=e.pageX;drLastT=Date.now()});
+dr.addEventListener('mouseleave',()=>{drDown=false;dr.classList.remove('dragging')});
+dr.addEventListener('mouseup',()=>{drDown=false;dr.classList.remove('dragging');inertia()});
+dr.addEventListener('mousemove',e=>{if(!drDown)return;e.preventDefault();const dx=e.pageX-drStartX;if(Math.abs(dx)>5)drMoved=true;dr.scrollLeft=drStartScroll-dx;const now=Date.now(),dt=now-drLastT;if(dt){drVel=(drLastX-e.pageX)/dt*16;drLastX=e.pageX;drLastT=now}});
+function inertia(){if(Math.abs(drVel)<0.5)return;dr.scrollLeft+=drVel;drVel*=0.93;requestAnimationFrame(inertia)}
+
+// LIGHTBOX
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lbImg');
+const lbCap=document.getElementById('lbCaption');
+const lbCounter=document.getElementById('lbCounter');
+const lbItems=Array.from(document.querySelectorAll('.lb-trigger'));
+let lbIdx=0;
+function openLB(i){lbIdx=i;updateLB();lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
+function updateLB(){const it=lbItems[lbIdx];lbImg.src=it.querySelector('img').src.replace('w=1000','w=1800');lbCap.textContent=it.querySelector('.caption span').textContent;lbCounter.textContent=`● FRAME ${pad(lbIdx+1)} / ${pad(lbItems.length)}`}
+function lbNav(d){lbIdx=(lbIdx+d+lbItems.length)%lbItems.length;updateLB()}
+lbItems.forEach((it,i)=>it.addEventListener('click',e=>{if(drMoved){drMoved=false;return}openLB(i)}));
+document.getElementById('lbClose').addEventListener('click',closeLB);
+document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();lbNav(-1)});
+document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();lbNav(1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbImg)closeLB()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')lbNav(-1);if(e.key==='ArrowRight')lbNav(1)});
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-item button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.classList.toggle('open')}));
+
+// THEME
+document.getElementById('recToggle').addEventListener('click',()=>{document.body.classList.toggle('lights-on')});
+
+// FORM
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.innerHTML='ODESLÁNO ✓';btn.style.background='#fff';setTimeout(()=>{e.target.reset();btn.innerHTML='Odeslat zprávu <span class="arr">→</span>';btn.style.background=''},3000)});
+
+// 3D TILT on equipment cards
+document.querySelectorAll('.equip-card.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+});
+
+// INIT
+setRegion('praha');
+recalc();
+</script>
+
+</body>
+</html>
