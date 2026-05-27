@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Páková ETF — 3 long picky pro $80k | 26.5.2026</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #2a2a2a;
+    --muted: #6b6b6b;
+    --accent: #b91c1c;
+    --accent-soft: #fef2f2;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --blue: #1e40af;
+    --blue-soft: #eff6ff;
+    --dark: #1f2937;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  header.hero {
+    text-align: left;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--accent);
+  }
+  header.hero h1 {
+    font-size: 32px;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header.hero .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+  }
+  .lightning { color: var(--accent); }
+
+  .callout {
+    border-left: 4px solid var(--amber);
+    background: var(--amber-soft);
+    padding: 16px 20px;
+    margin: 24px 0;
+    border-radius: 6px;
+    font-style: italic;
+  }
+  .callout.warn {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+    font-style: normal;
+  }
+  .callout.success {
+    border-left-color: var(--green);
+    background: var(--green-soft);
+    font-style: normal;
+  }
+  .callout strong { font-style: normal; }
+
+  section { margin: 44px 0; }
+  h2 {
+    font-size: 22px;
+    margin: 0 0 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+  h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 20px 0 10px 0;
+    font-weight: 600;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f3f4f6;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--dark);
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num { font-variant-numeric: tabular-nums; font-family: 'SF Mono', Menlo, monospace; }
+  td.pos { color: var(--green); font-weight: 600; }
+  td.neg { color: var(--accent); font-weight: 600; }
+
+  .pick {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 5px solid var(--accent);
+  }
+  .pick.silver { border-left-color: #6b7280; }
+  .pick.oil { border-left-color: var(--amber); }
+
+  .pick-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pick-header h3 { margin: 0; font-size: 19px; }
+  .ticker {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .size {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 18px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .meta-box {
+    background: #f9fafb;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .meta-box .label {
+    color: var(--muted);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .meta-box .value {
+    font-weight: 600;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-box.target .value { color: var(--green); }
+  .meta-box.stop .value { color: var(--accent); }
+  .meta-box.live {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+  }
+  .meta-box.live .value { color: var(--blue); }
+
+  ul { padding-left: 22px; margin: 10px 0; }
+  ul li { margin: 4px 0; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .box {
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .box.green { background: var(--green-soft); border-color: #bbf7d0; }
+  .box.red { background: var(--accent-soft); border-color: #fecaca; }
+  .box.blue { background: var(--blue-soft); border-color: #bfdbfe; }
+  .box h4 { margin: 0 0 8px 0; font-size: 15px; }
+  .box.green h4 { color: var(--green); }
+  .box.red h4 { color: var(--accent); }
+
+  .checklist {
+    background: var(--card);
+    padding: 18px 22px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .checklist label {
+    display: block;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 14.5px;
+  }
+  .checklist input[type=checkbox] {
+    margin-right: 10px;
+    transform: scale(1.15);
+  }
+  .checklist input[type=checkbox]:checked + span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .tracker input[type=number],
+  .tracker input[type=text] {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    width: 90px;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 13.5px;
+    text-align: right;
+  }
+  .tracker .calc {
+    background: #f3f4f6;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  footer.disclaimer {
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .toc {
+    background: var(--card);
+    padding: 16px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 24px 0 36px;
+    font-size: 14px;
+  }
+  .toc ol { margin: 6px 0 0 0; padding-left: 20px; }
+  .toc a { color: var(--blue); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 0;
+    color: var(--accent);
+  }
+  details[open] summary { margin-bottom: 8px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+  .pill.high { background: #fee2e2; color: var(--accent); }
+  .pill.med { background: #fef3c7; color: var(--amber); }
+  .pill.low { background: #dcfce7; color: var(--green); }
+
+  .live-bar {
+    background: linear-gradient(135deg, #1e40af 0%, #312e81 100%);
+    color: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 0 0 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .live-bar .status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  .live-bar .status-dot.error { background: #f87171; animation: none; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .live-bar button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .live-bar button:hover { background: rgba(255,255,255,0.3); }
+  .live-bar .timestamp { font-size: 13px; opacity: 0.9; }
+
+  .cat-event {
+    display: grid;
+    grid-template-columns: 90px 1fr 100px;
+    gap: 14px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .cat-event:last-child { border-bottom: none; }
+  .cat-date {
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .cat-desc { font-size: 14px; }
+  .cat-desc .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-weight: 600;
+  }
+  .cat-desc .tag.hsl3 { background: #fee2e2; color: var(--accent); }
+  .cat-desc .tag.silver { background: #f3f4f6; color: var(--dark); }
+  .cat-desc .tag.oil { background: #fef3c7; color: var(--amber); }
+  .cat-desc .tag.macro { background: var(--blue-soft); color: var(--blue); }
+  .cat-countdown {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .cat-countdown.far { color: var(--muted); font-weight: 500; }
+
+  @media print {
+    body { background: white; font-size: 11pt; }
+    .container { padding: 0; max-width: none; }
+    .live-bar { display: none; }
+    button { display: none; }
+    section { break-inside: avoid; page-break-inside: avoid; margin: 20px 0; }
+    .pick { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    table { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+    h2 { page-break-after: avoid; }
+    .toc { background: white; }
+    .checklist input[type=checkbox] { transform: scale(1); }
+    .tracker input { border: none; background: transparent; }
+    a { color: var(--text); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1><span class="lightning">⚡</span> Páková ETF — 3 long picky pro $80 000</h1>
+  <p class="subtitle">Vyklesané sektory · 6 % stock portfolia · tolerance ztráty 50 % · 26. května 2026</p>
+</header>
+
+<div class="live-bar">
+  <div>
+    <span class="status-dot" id="live-status"></span>
+    <strong>Live data</strong>
+    <span class="timestamp" id="live-timestamp" style="margin-left: 12px;">— načítám —</span>
+  </div>
+  <div>
+    <button onclick="fetchAllPrices()">🔄 Refresh teď</button>
+    <button onclick="window.print()" style="margin-left: 8px;">📄 Export PDF</button>
+  </div>
+</div>
+
+<div class="callout warn">
+  <strong>⚠️ Není investiční doporučení.</strong> Tento dokument je taktická analýza. Páková ETF mají vysoké riziko ztráty kapitálu včetně možnosti 100 % ztráty. Toleruj pouze peníze, které jsi ochoten ztratit. Daňové aspekty konzultuj s daňovým poradcem.
+</div>
+
+<div class="toc">
+  <strong>Obsah</strong>
+  <ol>
+    <li><a href="#kontext">Tržní kontext k 26.5.2026</a></li>
+    <li><a href="#picky">3 long picky — detail s live cenami</a></li>
+    <li><a href="#decay">Decay matematika</a></li>
+    <li><a href="#adversarial">Adversariální fáze</a></li>
+    <li><a href="#catalysty">Catalyst calendar (PBoC, OPEC, Fed)</a></li>
+    <li><a href="#execution">Execution plan (step-wise entry)</a></li>
+    <li><a href="#tracker">P&amp;L tracker (interaktivní)</a></li>
+    <li><a href="#checklist">Týdenní checklist</a></li>
+    <li><a href="#dane">Daně a poplatky (ČR)</a></li>
+    <li><a href="#alternativa">Alternativa bez páky</a></li>
+  </ol>
+</div>
+
+<section id="kontext">
+  <h2><span class="num">1</span> Tržní kontext k 26.5.2026</h2>
+  <p>Než vstoupíš do leveraged longu, je zásadní vědět, kde jsme:</p>
+  <table>
+    <tr><th>Faktor</th><th>Stav</th><th>Implikace pro long páku</th></tr>
+    <tr><td>S&amp;P 500 (~7 200)</td><td>+14 % od březnového dna, blízko ATH</td><td class="neg">Páka na index = páka na vrchol</td></tr>
+    <tr><td>Breadth</td><td>Equal-weight S&amp;P −1 %, Mag7 +10 %, semis +30 %</td><td class="neg">Úzký rally, historicky předchází drawdownům</td></tr>
+    <tr><td>Goldman Sachs varování</td><td>Breadth divergence → větší drawdown 6-12M</td><td class="neg">Tail risk zvýšený</td></tr>
+    <tr><td>Zlato a stříbro</td><td>Na ATH</td><td class="neg">Zlato samo není „vyklesané"</td></tr>
+    <tr><td>Brent ropa</td><td>~$60, JP Morgan target $60 do EOY</td><td class="pos">V bear trendu = kandidát na oversold long</td></tr>
+    <tr><td>Hang Seng / China</td><td>3,5 roku v bear, P/E ~9</td><td class="pos">Hluboký kontrarian long setup</td></tr>
+    <tr><td>Gold/silver ratio</td><td>~85 (historický průměr ~65)</td><td class="pos">Mean reversion long teze pro stříbro</td></tr>
+    <tr><td>Banky/financials</td><td>Top leden 2026, lower lows</td><td class="pos">Krátkodobě oversold</td></tr>
+  </table>
+  <div class="callout">
+    <strong>Klíčový závěr:</strong> Long indexové páky (LQQ, 3USL, 5SPY) jsou pro 26.5.2026 zbytečně rizikové — kupuješ vrchol. Vyklesané sektory s long potenciálem: <strong>China, ropa, gold/silver ratio</strong>. Tam směřujeme.
+  </div>
+</section>
+
+<section id="picky">
+  <h2><span class="num">2</span> 3 long picky — detail s live cenami</h2>
+  <p>Rozdělení $80 000 USD na long pozice s dekorelovanými drivery. Live ceny aktualizovány každých 5 minut z Yahoo Finance.</p>
+
+  <div class="pick" data-ticker="HSL3.L">
+    <div class="pick-header">
+      <div>
+        <h3><span class="ticker">HSL3.L</span> WisdomTree Hang Seng Tech 3× Daily Leveraged (LONG) <span class="pill high">conviction: medium-low</span></h3>
+      </div>
+      <div class="size">$28 000</div>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-box live"><div class="label">Live cena</div><div class="value" data-field="price">—</div></div>
+      <div class="meta-box live"><div class="label">Změna dnes</div><div class="value" data-field="change">—</div></div>
+      <div class="meta-box target"><div class="label">Target ETF</div><div class="value">+60 %</div></div>
+      <div class="meta-box stop"><div class="label">Stop loss</div><div class="value">−35 %</div></div>
+      <div class="meta-box"><div class="label">Asymetrie</div><div class="value">1,7 : 1</div></div>
+      <div class="meta-box"><div class="label">Horizont</div><div class="value">3-4 měsíce</div></div>
+      <div class="meta-box"><div class="label">Decay 6M</div><div class="value">~20 %</div></div>
+      <div class="meta-box"><div class="label">Páka</div><div class="value">3× LONG</div></div>
+    </div>
+    <p><strong>Skutečně vyklesané?</strong> Ano, top-tier. HSCEI je ~3,5 roku v bear marketu. P/E sub-10, P/B pod 1, retail sentiment v 5letém percentilu, capitulace patrná.</p>
+    <p><strong>Long teze:</strong></p>
+    <ul>
+      <li>PBoC pravděpodobně další RRR cut Q3 2026 (konsenzus analytiků)</li>
+      <li>Politburo Q4 stimulus komuniké (historický pattern každý rok)</li>
+      <li>Buybacky čínského tech (BABA $25 mld., Tencent $10 mld. v 2026)</li>
+      <li>Mean reversion z extrémně nízkých valuací</li>
+      <li>Decorrelace s US trhem (sometimes)</li>
+    </ul>
+    <p><strong>Nejsilnější protiargument:</strong> China bear pokračuje. Trump tarify Q3 2026. Real estate deleverage akceleruje. Capital outflow nepolevuje.</p>
+    <p><strong>Max ztráta na portfolio při −50 %:</strong> $14 000 = 1,05 % z $1,33M stock portfolia</p>
+  </div>
+
+  <div class="pick silver" data-ticker="3LSI.L">
+    <div class="pick-header">
+      <div>
+        <h3><span class="ticker">3LSI.L</span> WisdomTree Silver 3× Daily Leveraged (LONG) <span class="pill med">conviction: medium</span></h3>
+      </div>
+      <div class="size">$28 000</div>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-box live"><div class="label">Live cena</div><div class="value" data-field="price">—</div></div>
+      <div class="meta-box live"><div class="label">Změna dnes</div><div class="value" data-field="change">—</div></div>
+      <div class="meta-box target"><div class="label">Target ETF</div><div class="value">+50 %</div></div>
+      <div class="meta-box stop"><div class="label">Stop loss</div><div class="value">−25 %</div></div>
+      <div class="meta-box"><div class="label">Asymetrie</div><div class="value">2,0 : 1</div></div>
+      <div class="meta-box"><div class="label">Horizont</div><div class="value">4-6 měsíců</div></div>
+      <div class="meta-box"><div class="label">Decay 6M</div><div class="value">~16 %</div></div>
+      <div class="meta-box"><div class="label">Páka</div><div class="value">3× LONG</div></div>
+    </div>
+    <p><strong>Skutečně vyklesané?</strong> Stříbro samo není (blízko ATH), ALE <strong>gold/silver ratio je ~85</strong> vs historický průměr ~65. Stříbro je „vyklesané relativně" — strukturálně musí dohnat zlato.</p>
+    <p><strong>Long teze:</strong></p>
+    <ul>
+      <li>Gold/silver ratio je jeden z nejspolehlivějších commodity mean reversion setupů historicky</li>
+      <li>Late-cycle gold bull = stříbro tradičně outperformuje (1979, 2011)</li>
+      <li>Industriální demand: solar panel, AI semis cooling, EV (40 % poptávky je industriální)</li>
+      <li>Real yields klesají = bullish precious metals</li>
+      <li>Decorrelace s China — pokud PBoC nezasáhne, stříbro může pořád pracovat</li>
+    </ul>
+    <p><strong>Nejsilnější protiargument:</strong> Zlato koriguje 10-15 % → silver klesá víc. Solar demand zpomalí. Industriální recese. Real yields rostou (Fed nečekaně ne-cuts).</p>
+    <p><strong>Max ztráta na portfolio při −50 %:</strong> $14 000 = 1,05 % z $1,33M stock portfolia</p>
+  </div>
+
+  <div class="pick oil" data-ticker="3BRL.L">
+    <div class="pick-header">
+      <div>
+        <h3><span class="ticker">3BRL.L</span> WisdomTree Brent Crude 3× Daily Leveraged (LONG) <span class="pill high">conviction: low-medium</span></h3>
+      </div>
+      <div class="size">$24 000</div>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-box live"><div class="label">Live cena</div><div class="value" data-field="price">—</div></div>
+      <div class="meta-box live"><div class="label">Změna dnes</div><div class="value" data-field="change">—</div></div>
+      <div class="meta-box target"><div class="label">Target ETF</div><div class="value">+70 %</div></div>
+      <div class="meta-box stop"><div class="label">Stop loss</div><div class="value">−35 %</div></div>
+      <div class="meta-box"><div class="label">Asymetrie</div><div class="value">2,0 : 1</div></div>
+      <div class="meta-box"><div class="label">Horizont</div><div class="value">2-3 měsíce</div></div>
+      <div class="meta-box"><div class="label">Decay 6M</div><div class="value">~31 %</div></div>
+      <div class="meta-box"><div class="label">Páka</div><div class="value">3× LONG</div></div>
+    </div>
+    <p><strong>Skutečně vyklesané?</strong> Ano. Brent ~$60, blízko 4letého low. Sentiment v energy sektoru extrémně bearish, ropné firmy obchodují na multi-year nízké valuaci, hedge fund net positioning v energii extrémně short.</p>
+    <p><strong>Long teze:</strong></p>
+    <ul>
+      <li>OPEC+ má kapacitu cuts (Saúdové potřebují $80+ pro fiscal break-even)</li>
+      <li>Letní driving season + hurricane season (červen-říjen)</li>
+      <li>Strategic Petroleum Reserve refill při ceně &lt; $70</li>
+      <li>Geopolitická prémie (Írán, Rusko, Venezuela) momentálně stripped — kdykoli se může vrátit</li>
+      <li>Net short positioning hedge fondů = potenciální short squeeze nahoru</li>
+    </ul>
+    <p><strong>Nejsilnější protiargument:</strong> Oil bear pokračuje na $50. OPEC disciplína selže. Globální recese sníží demand. Decay 31 % za 6M zničí pozici i v rangetrade.</p>
+    <p><strong>Proč nejmenší pozice ($24k):</strong> nejvyšší decay risk + nejvyšší volatilita podkladu = nejhorší risk profile ze tří.</p>
+    <p><strong>Max ztráta na portfolio při −50 %:</strong> $12 000 = 0,9 % z $1,33M stock portfolia</p>
+  </div>
+
+  <div class="callout success">
+    <strong>Sizing souhrn:</strong> Celkem $80 000 = 6 % stock portfolia. Maximální theoretická ztráta při 100 % blow-up všech tří pozic = $80k = 6 % portfolia. Realistický worst-case −50 % = $40k = 3 % portfolia. Je v tvém risk apetitu.
+  </div>
+</section>
+
+<section id="decay">
+  <h2><span class="num">3</span> Decay matematika</h2>
+  <p>Daily-rebalanced leveraged ETF má aproximaci výnosu:</p>
+  <p style="text-align:center; font-family: 'SF Mono', Menlo, monospace; background: #f3f4f6; padding: 12px; border-radius: 6px;">
+    Return<sub>leveraged</sub> ≈ N × Return<sub>underlying</sub> − (½ × N × (N−1) × σ²) × T
+  </p>
+  <table>
+    <tr><th>Underlying</th><th>Vol (ann.)</th><th>Decay 2× za 6M</th><th>Decay 3× za 6M</th></tr>
+    <tr><td>Gold</td><td class="num">15 %</td><td class="num">~2 %</td><td class="num">~5 %</td></tr>
+    <tr><td>S&amp;P 500</td><td class="num">18 %</td><td class="num">~3 %</td><td class="num">~8 %</td></tr>
+    <tr><td>Copper</td><td class="num">22 %</td><td class="num">~4 %</td><td class="num">~12 %</td></tr>
+    <tr><td>Silver</td><td class="num">25 %</td><td class="num">~6 %</td><td class="num">~16 %</td></tr>
+    <tr><td>Hang Seng</td><td class="num">28 %</td><td class="num">~7 %</td><td class="num">~20 %</td></tr>
+    <tr><td>Brent oil</td><td class="num">35 %</td><td class="num">~11 %</td><td class="num">~31 %</td></tr>
+    <tr><td>Single tech stock</td><td class="num">40 %</td><td class="num">~14 %</td><td class="num">~40 %</td></tr>
+    <tr><td>Natural gas</td><td class="num">50 %</td><td class="num">~22 %</td><td class="num">~60 %</td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>Decay je nelineární vůči volatilitě a páce.</strong> 3× páka na ropu/plyn za 6M = ztráta 30-60 % i při zcela ploché ceně podkladu. Proto je 3BRL nejmenší pozice a nejkratší horizont.
+  </div>
+</section>
+
+<section id="adversarial">
+  <h2><span class="num">4</span> Adversariální fáze</h2>
+  <table>
+    <tr><th>Pick</th><th>Nejsilnější protiargument</th><th>Co musí být pravda, aby selhal</th><th>P(selhání)</th></tr>
+    <tr>
+      <td><strong>HSL3</strong></td>
+      <td>China bear pokračuje. Trump tarify Q3. Real estate deleverage akceleruje.</td>
+      <td>PBoC nezasáhne + USD silný + capital outflow pokračuje</td>
+      <td class="num neg">~55 %</td>
+    </tr>
+    <tr>
+      <td><strong>3LSI</strong></td>
+      <td>Zlato koriguje 10-15 % → silver klesá víc. Industriální recese.</td>
+      <td>Real yields rostou + USD silný + recese</td>
+      <td class="num neg">~35 %</td>
+    </tr>
+    <tr>
+      <td><strong>3BRL</strong></td>
+      <td>Oil bear k $50. OPEC nedrží disciplínu. Globální recese.</td>
+      <td>Globální PMI &lt; 48 + OPEC roztržka + žádná geo-events</td>
+      <td class="num neg">~50 %</td>
+    </tr>
+  </table>
+
+  <h3>Společný tail risk</h3>
+  <div class="box red">
+    <h4>Všechny tři long picky jsou risk-on cyklické</h4>
+    <p>V scénáři <strong>recese H2 2026 + silný USD</strong> všechny tři současně dolů. Korelace v krizi ~0,7-0,8. Diverzifikace je iluze, pokud přijde systémový shock. Mitigace: 6% sizing → maximální systémová ztráta 3 % stock portfolia (worst case −50 %), 6 % (absolute zero).</p>
+  </div>
+
+  <h3>Expected value (pravděpodobnostní odhad)</h3>
+  <table>
+    <tr><th>Scénář</th><th>Pravděpodobnost</th><th>Avg výnos</th><th>Příspěvek</th><th>$ dopad</th></tr>
+    <tr><td>Plný úspěch (2+ picky targety)</td><td class="num">25 %</td><td class="num pos">+60 %</td><td class="num pos">+15,0 %</td><td class="num pos">+$48 000</td></tr>
+    <tr><td>Smíšený (1 target, 1 flat, 1 stop)</td><td class="num">40 %</td><td class="num">+5 %</td><td class="num">+2,0 %</td><td class="num">+$4 000</td></tr>
+    <tr><td>Průšvih (2+ picky stop)</td><td class="num">35 %</td><td class="num neg">−40 %</td><td class="num neg">−14,0 %</td><td class="num neg">−$32 000</td></tr>
+    <tr style="background:#f3f4f6;"><td><strong>Vážený expected return za 4-6M</strong></td><td></td><td></td><td class="num pos"><strong>~+3 %</strong></td><td class="num pos"><strong>~+$2 400</strong></td></tr>
+  </table>
+  <p style="font-size: 13.5px; color: var(--muted);">
+    Anualizovaně ~7-9 %. To není raketa. Je to rozumný kontrarian leveraged play s asymetrickou distribuci a širokým konfidenčním intervalem (−$32k až +$48k v 4-6M).
+  </p>
+</section>
+
+<section id="catalysty">
+  <h2><span class="num">5</span> Catalyst calendar — co sledovat (auto-countdown)</h2>
+  <p>Klíčové eventy, které mohou pohnout pickami. Countdown se aktualizuje automaticky podle dnešního data.</p>
+  <div id="catalyst-list" style="background: var(--card); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 8px 0;">
+  </div>
+  <p style="font-size: 13px; color: var(--muted); margin-top: 12px;">
+    Tagy: <span style="background:#fee2e2;color:var(--accent);padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;">HSL3</span>
+    <span style="background:#f3f4f6;color:var(--dark);padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;">SILVER</span>
+    <span style="background:#fef3c7;color:var(--amber);padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;">OIL</span>
+    <span style="background:var(--blue-soft);color:var(--blue);padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;">MACRO</span>
+  </p>
+</section>
+
+<section id="execution">
+  <h2><span class="num">6</span> Execution plan (step-wise entry pro $80k)</h2>
+  <p>Při velikosti $80k (vs malé „1% gambling" pozice) je rozumné <strong>rozložit vstup v čase</strong> kolem klíčových catalystů — snížíš timing risk a získáš opci dokupit níž.</p>
+
+  <table>
+    <tr><th>Týden</th><th>Akce</th><th>HSL3</th><th>3LSI</th><th>3BRL</th><th>Σ tranše</th></tr>
+    <tr>
+      <td><strong>T+0</strong> (26.-27.5.)</td>
+      <td>Iniciální 60 % tranše — locked &amp; loaded před PBoC 20.6.</td>
+      <td class="num">$16 800</td>
+      <td class="num">$16 800</td>
+      <td class="num">$14 400</td>
+      <td class="num"><strong>$48 000</strong></td>
+    </tr>
+    <tr>
+      <td><strong>T+2-3 týdny</strong></td>
+      <td>Pokud pullback ≥5 % od entry → 20 % tranše (averaging down). Jinak hold.</td>
+      <td class="num">$5 600</td>
+      <td class="num">$5 600</td>
+      <td class="num">$4 800</td>
+      <td class="num"><strong>$16 000</strong></td>
+    </tr>
+    <tr>
+      <td><strong>T+4-5 týdnů</strong></td>
+      <td>Final 20 % tranše — buď averaging nebo top-up úspěšných pozic</td>
+      <td class="num">$5 600</td>
+      <td class="num">$5 600</td>
+      <td class="num">$4 800</td>
+      <td class="num"><strong>$16 000</strong></td>
+    </tr>
+    <tr style="background:#f3f4f6;font-weight:700;">
+      <td colspan="2">CELKEM</td>
+      <td class="num">$28 000</td>
+      <td class="num">$28 000</td>
+      <td class="num">$24 000</td>
+      <td class="num">$80 000</td>
+    </tr>
+  </table>
+
+  <div class="two-col">
+    <div class="box green">
+      <h4>✅ Úterý 26.5. — středa 27.5.2026</h4>
+      <ol>
+        <li>Trading 212 → ověř dostupnost HSL3.L, 3LSI.L, 3BRL.L</li>
+        <li>FX konverze USD → GBP (T212 fee 0,15 %)</li>
+        <li>Otevři T+0 tranše: $48k celkem ($16,8k / $16,8k / $14,4k)</li>
+        <li>Zapiš entry ceny do trackeru níže (sekce 7)</li>
+        <li>Nastav cenové alerty: ±15 %, ±25 %, ±35 % od entry pro každý ticker</li>
+      </ol>
+    </div>
+    <div class="box blue">
+      <h4>📅 Týdenní review (každé pondělí, 5 min)</h4>
+      <ol>
+        <li>Live data nahoře → P&amp;L každé pozice</li>
+        <li>Pokud pozice ≤ stop → <strong>prodej ten samý den</strong></li>
+        <li>Pokud pozice ≥ target → <strong>vyber 50 %</strong> + trailing stop −15 %</li>
+        <li>Catalyst calendar (sekce 5) → blíží se trigger?</li>
+        <li>Rozhodnutí o další tranši (T+2-3 a T+4-5)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box red" style="margin-top: 16px;">
+    <h4>🚨 Hard deadline: 26.11.2026 (T+6 měsíců)</h4>
+    <p>Bezpodmínečně zavři <strong>všechny</strong> zbylé pozice. Páková ETF nad 6 měsíců = decay tě dostane bez ohledu na směr. Pokud k tomu dni stále drží trend nahoru, převlec do non-leveraged ekvivalentu (SLV místo 3LSI, USO místo 3BRL, KWEB místo HSL3).</p>
+  </div>
+  <p style="margin-top: 14px;"><strong>Re-entry rule:</strong> Pokud zavřeš na stop, <strong>nereinvestuj</strong> stejný ticker do 60 dní. Revenge trading je hlavní zabiják retail leveraged účtů.</p>
+</section>
+
+<section id="tracker">
+  <h2><span class="num">7</span> P&amp;L tracker (interaktivní, $ USD)</h2>
+  <p>Zadej entry ceny po otevření pozic. Aktuální ceny můžeš naplnit z live dat (tlačítko níže). P&amp;L se počítá automaticky v USD.</p>
+  <p>
+    <button onclick="syncLiveToCurrent()" style="background: var(--blue); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">⟲ Synchronizovat aktuální ceny z live</button>
+  </p>
+  <table class="tracker">
+    <tr>
+      <th>Pick</th>
+      <th>Velikost ($)</th>
+      <th>Entry cena</th>
+      <th>Aktuální cena</th>
+      <th>P&amp;L %</th>
+      <th>P&amp;L USD</th>
+      <th>Stop</th>
+      <th>Target</th>
+      <th>Stav</th>
+    </tr>
+    <tr data-row="hsl3">
+      <td><span class="ticker">HSL3</span></td>
+      <td class="num">28 000</td>
+      <td><input type="number" step="0.0001" class="entry" placeholder="0.00"></td>
+      <td><input type="number" step="0.0001" class="current" placeholder="0.00"></td>
+      <td class="num calc pnl">—</td>
+      <td class="num calc pnlcz">—</td>
+      <td class="num calc stop">—</td>
+      <td class="num calc target">—</td>
+      <td class="calc status">—</td>
+    </tr>
+    <tr data-row="3lsi">
+      <td><span class="ticker">3LSI</span></td>
+      <td class="num">28 000</td>
+      <td><input type="number" step="0.0001" class="entry" placeholder="0.00"></td>
+      <td><input type="number" step="0.0001" class="current" placeholder="0.00"></td>
+      <td class="num calc pnl">—</td>
+      <td class="num calc pnlcz">—</td>
+      <td class="num calc stop">—</td>
+      <td class="num calc target">—</td>
+      <td class="calc status">—</td>
+    </tr>
+    <tr data-row="3brl">
+      <td><span class="ticker">3BRL</span></td>
+      <td class="num">24 000</td>
+      <td><input type="number" step="0.0001" class="entry" placeholder="0.00"></td>
+      <td><input type="number" step="0.0001" class="current" placeholder="0.00"></td>
+      <td class="num calc pnl">—</td>
+      <td class="num calc pnlcz">—</td>
+      <td class="num calc stop">—</td>
+      <td class="num calc target">—</td>
+      <td class="calc status">—</td>
+    </tr>
+    <tr style="background: #f3f4f6; font-weight: 700;">
+      <td colspan="5">CELKEM portfolio</td>
+      <td class="num calc" id="total-pnl">—</td>
+      <td colspan="3"></td>
+    </tr>
+  </table>
+  <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">
+    Stav: 🟢 v normě · 🟡 blízko stop · 🔴 protnut stop · 🎯 dosažen target. Tracker ukládá data do localStorage prohlížeče.
+  </p>
+</section>
+
+<section id="checklist">
+  <h2><span class="num">8</span> Týdenní checklist (Pondělí 5 min)</h2>
+  <div class="checklist">
+    <label><input type="checkbox"><span>Otevřít Trading 212 a zkontrolovat aktuální ceny všech 3 pozic</span></label>
+    <label><input type="checkbox"><span>Aktualizovat tracker (klik „Synchronizovat z live")</span></label>
+    <label><input type="checkbox"><span>Pokud kterákoli pozice ≤ stop → <strong>prodat ten samý den</strong></span></label>
+    <label><input type="checkbox"><span>Pokud kterákoli pozice ≥ target → vybrat 50 % a nastavit trailing stop −15 %</span></label>
+    <label><input type="checkbox"><span>Catalyst check China: PBoC oznámení? Politburo komuniké? Trump-Xi diplomacie?</span></label>
+    <label><input type="checkbox"><span>Catalyst check Silver: Gold/silver ratio &lt; 80 (signál impulsu)? Real yields klesly?</span></label>
+    <label><input type="checkbox"><span>Catalyst check Oil: OPEC meeting? Hurricane alert? Středovýchodní eskalace?</span></label>
+    <label><input type="checkbox"><span>Markets check: S&amp;P 500 drawdown &gt; 5 %? VIX &gt; 22?</span></label>
+    <label><input type="checkbox"><span>Rozhodnutí o další tranši (T+2-3 nebo T+4-5)?</span></label>
+    <label><input type="checkbox"><span>Žádné nové pozice mimo plán (re-entry blok 60 dní po stop)</span></label>
+    <label><input type="checkbox"><span>Datum příštího reviewu zapsáno do kalendáře</span></label>
+  </div>
+</section>
+
+<section id="dane">
+  <h2><span class="num">9</span> Daně a poplatky (ČR)</h2>
+  <table>
+    <tr><th>Položka</th><th>Sazba / hodnota</th><th>Poznámka</th></tr>
+    <tr><td>Daň z příjmu (zisk &lt; 3 roky držby)</td><td class="num">15 %</td><td>Páková ETF nutno realizovat v &lt;6M → vždy spadne pod 3letý time-test</td></tr>
+    <tr><td>Daň z příjmu (zisk ≥ 3 roky)</td><td class="num">0 %</td><td>Neaplikovatelné pro páku</td></tr>
+    <tr><td>Roční limit osvobození objemu prodejů</td><td class="num">100 000 Kč</td><td>Při $80k pozici tento limit jistě překročíš</td></tr>
+    <tr><td>TER (WisdomTree 3×)</td><td class="num">~0,75-1,0 % p.a.</td><td>Promítnuto v ceně ETF</td></tr>
+    <tr><td>Spread (bid-ask)</td><td class="num">0,3-0,8 %</td><td>WisdomTree má širší spread než velké US ETF</td></tr>
+    <tr><td>Trading 212 commission</td><td class="num">0 %</td><td>EU UCITS ETF jsou commission-free</td></tr>
+    <tr><td>FX náklad (USD → GBP × 2)</td><td class="num">~0,30 %</td><td>T212 FX fee 0,15 % na konverze (oba směry)</td></tr>
+    <tr><td>Celkový friction za 6M</td><td class="num">~1,8-2,3 %</td><td>Započítej do expected return (~$1 500)</td></tr>
+  </table>
+  <div class="callout">
+    <strong>Daňový tip:</strong> Při $80k vstupu (~1,84M Kč) překročíš limit 100 000 Kč ročního objemu prodejů. Realizované zisky podléhají 15 % dani (přiznání DPFO). Pokud se nepodaří dosáhnout 3letého time-testu (páková ETF musíš ven dřív), vždy daň platí. <strong>Konzultuj s daňovou poradkyní</strong> — pravidla pro ETF se v ČR vyvíjí.
+  </div>
+</section>
+
+<section id="alternativa">
+  <h2><span class="num">10</span> Alternativa bez páky</h2>
+  <details>
+    <summary>Otevřít: Long expozice bez decay rizika?</summary>
+    <p>Pokud nechceš jít do leverage, tato kombinace dává podobnou „commodity bull + China contrarian" long expozici bez denního rebalance decay:</p>
+    <table>
+      <tr><th>Ticker</th><th>Co to je</th><th>Velikost</th><th>Logika</th></tr>
+      <tr><td><strong>COPX</strong></td><td>Copper Miners ETF</td><td>$28 000</td><td>Operating leverage 1,5-2× na cenu mědi, dividenda 2-3 %</td></tr>
+      <tr><td><strong>SIL / SILJ</strong></td><td>Silver Miners ETF</td><td>$20 000</td><td>Operating leverage na stříbro, miners lagují metal</td></tr>
+      <tr><td><strong>KWEB</strong></td><td>KraneShares China Internet</td><td>$20 000</td><td>Hluboko diskontovaná China tech bez decay</td></tr>
+      <tr><td>Cash / T-bills</td><td>Buffer pro DCA</td><td>$12 000</td><td>Sucho na propady → přidat do nejlepší pozice</td></tr>
+    </table>
+    <p><strong>Trade-off:</strong> Max upside ~+30-40 % za 6-12M (vs leveraged ~+60 %), max downside ~−25 % (vs leveraged až −60 %). S 6% sizingem ($80k) může dávat smysl kombinace — např. 50 % leverage + 50 % miners.</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="num">11</span> Bottom line</h2>
+  <div class="callout success">
+    <strong>3 long picky:</strong> HSL3.L ($28k) + 3LSI.L ($28k) + 3BRL.L ($24k) = $80 000.<br>
+    <strong>Sizing:</strong> 6 % stock portfolia, tolerance ztráty 50 % (max worst-case −3 % portfolia).<br>
+    <strong>Entry:</strong> step-wise — 60 % teď, 20 % T+2-3 týdnů, 20 % T+4-5 týdnů.<br>
+    <strong>Targety / stopy:</strong> +60/−35, +50/−25, +70/−35.<br>
+    <strong>Hard deadline:</strong> 26.11.2026 (T+6M).<br>
+    <strong>Expected return:</strong> ~+3 % vážený (~+$2 400), anualizovaně ~7-9 %, široký konf. interval (−$32k až +$48k).<br>
+    <strong>Týdenní monitoring:</strong> pondělí 5 minut, checklist v sekci 8.
+  </div>
+</section>
+
+<footer class="disclaimer">
+  26. května 2026 · Taktická analýza, NENÍ investiční doporučení.<br>
+  Páková ETF mohou ztratit 100 % hodnoty. Riziko nese investor.<br>
+  Live data: Yahoo Finance přes corsproxy.io. Catalyst dates: výzkum k 26.5.2026, ověř před akcí.
+</footer>
+
+</div>
+
+<script>
+  const TICKERS = ['HSL3.L', '3LSI.L', '3BRL.L'];
+  const liveData = {};
+
+  async function fetchPrice(ticker) {
+    const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=2d`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`;
+    try {
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const result = data?.chart?.result?.[0];
+      if (!result) throw new Error('No data');
+      const price = result.meta.regularMarketPrice;
+      const prevClose = result.meta.chartPreviousClose || result.meta.previousClose;
+      const currency = result.meta.currency || 'GBp';
+      const change = ((price - prevClose) / prevClose) * 100;
+      return { price, change, currency, ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  }
+
+  async function fetchAllPrices() {
+    const statusDot = document.getElementById('live-status');
+    const timestampEl = document.getElementById('live-timestamp');
+    timestampEl.textContent = 'načítám…';
+    statusDot.classList.remove('error');
+    let okCount = 0;
+
+    for (const ticker of TICKERS) {
+      const data = await fetchPrice(ticker);
+      liveData[ticker] = data;
+      const card = document.querySelector(`.pick[data-ticker="${ticker}"]`);
+      if (!card) continue;
+      const priceEl = card.querySelector('[data-field="price"]');
+      const changeEl = card.querySelector('[data-field="change"]');
+      if (data.ok) {
+        okCount++;
+        const priceFmt = data.currency === 'GBp'
+          ? (data.price / 100).toFixed(4) + ' GBP'
+          : data.price.toFixed(2) + ' ' + data.currency;
+        priceEl.textContent = priceFmt;
+        const sign = data.change >= 0 ? '+' : '';
+        changeEl.textContent = sign + data.change.toFixed(2) + ' %';
+        changeEl.style.color = data.change >= 0 ? 'var(--green)' : 'var(--accent)';
+      } else {
+        priceEl.textContent = '⚠ chyba';
+        changeEl.textContent = data.error || '—';
+        changeEl.style.color = 'var(--accent)';
+      }
+    }
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+    if (okCount === TICKERS.length) {
+      timestampEl.textContent = `aktualizováno ${timeStr} · ${okCount}/${TICKERS.length} OK`;
+    } else if (okCount > 0) {
+      timestampEl.textContent = `částečně: ${okCount}/${TICKERS.length} OK · ${timeStr}`;
+      statusDot.classList.add('error');
+    } else {
+      timestampEl.textContent = `selhalo načtení (CORS / proxy nedostupný)`;
+      statusDot.classList.add('error');
+    }
+  }
+
+  function syncLiveToCurrent() {
+    const map = { 'HSL3.L': 'hsl3', '3LSI.L': '3lsi', '3BRL.L': '3brl' };
+    let synced = 0;
+    Object.entries(map).forEach(([ticker, row]) => {
+      const data = liveData[ticker];
+      if (data && data.ok) {
+        const price = data.currency === 'GBp' ? data.price / 100 : data.price;
+        const inp = document.querySelector(`tr[data-row="${row}"] .current`);
+        if (inp) {
+          inp.value = price.toFixed(4);
+          synced++;
+        }
+      }
+    });
+    if (synced > 0) {
+      recalc();
+      save();
+      alert(`Synchronizováno ${synced}/3 pozic z live dat.`);
+    } else {
+      alert('Live data ještě nenačtena. Zkus „🔄 Refresh teď" nahoře.');
+    }
+  }
+
+  const TODAY = new Date('2026-05-26');
+  const CATALYSTS = [
+    { date: '2026-05-29', tags: ['oil'], desc: 'OPEC+ JMMC (Joint Ministerial Monitoring Committee) — sledovat signály o produkčních kvótách' },
+    { date: '2026-06-01', tags: ['oil'], desc: 'Začátek hurricane season (Atlantik) — historicky zvyšuje volatilitu ropy' },
+    { date: '2026-06-04', tags: ['macro', 'silver'], desc: 'ECB rate decision — dovish překvapení = bullish silver/EUR' },
+    { date: '2026-06-09', tags: ['macro', 'silver', 'hsl3'], desc: 'Fed FOMC meeting (den 1) — rate decision 10.6., dot plot, SEP update' },
+    { date: '2026-06-20', tags: ['hsl3'], desc: 'PBoC LPR (Loan Prime Rate) announcement — RRR cut by byl silný catalyst pro China' },
+    { date: '2026-06-30', tags: ['oil'], desc: 'OPEC+ Ministerial Meeting (předpokládaný) — rozhodnutí o produkci H2 2026' },
+    { date: '2026-07-15', tags: ['hsl3'], desc: 'China Q2 GDP + Industrial Production data — slabá data = stimulus pressure' },
+    { date: '2026-07-21', tags: ['macro'], desc: 'ECB rate decision' },
+    { date: '2026-07-28', tags: ['macro', 'silver', 'hsl3'], desc: 'Fed FOMC meeting — rate decision 29.7.' },
+    { date: '2026-07-31', tags: ['hsl3'], desc: 'China Politburo Q3 economic policy meeting (typický termín) — stimulus signály' },
+    { date: '2026-08-15', tags: ['oil'], desc: 'Vrchol hurricane season — historicky největší volatilita ropy' },
+    { date: '2026-09-11', tags: ['macro'], desc: 'ECB rate decision' },
+    { date: '2026-09-15', tags: ['macro', 'silver', 'hsl3'], desc: 'Fed FOMC meeting — rate decision 16.9.' },
+    { date: '2026-10-15', tags: ['hsl3'], desc: 'China Q3 GDP data' },
+    { date: '2026-10-27', tags: ['macro'], desc: 'Fed FOMC (den 1) — předposlední 2026 meeting' },
+    { date: '2026-11-03', tags: ['macro'], desc: 'US midterm elections — historicky −19 % peak-to-trough April-Oct, dno blízko' },
+    { date: '2026-11-26', tags: ['hsl3', 'silver', 'oil'], desc: '🚨 HARD DEADLINE — všechny pozice zavřít (T+6M od entry)' }
+  ];
+
+  function daysBetween(date1, date2) {
+    return Math.round((date2 - date1) / (1000 * 60 * 60 * 24));
+  }
+
+  function formatCzDate(d) {
+    return d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  }
+
+  function renderCatalysts() {
+    const list = document.getElementById('catalyst-list');
+    if (!list) return;
+    const futureEvents = CATALYSTS
+      .map(e => ({ ...e, dateObj: new Date(e.date) }))
+      .filter(e => e.dateObj >= TODAY)
+      .sort((a, b) => a.dateObj - b.dateObj);
+
+    list.innerHTML = futureEvents.map(e => {
+      const days = daysBetween(TODAY, e.dateObj);
+      const tagsHtml = e.tags.map(t => `<span class="tag ${t}">${t.toUpperCase()}</span>`).join('');
+      const cdClass = days > 60 ? 'far' : '';
+      return `
+        <div class="cat-event">
+          <div class="cat-date">${formatCzDate(e.dateObj)} ${e.dateObj.getFullYear()}</div>
+          <div class="cat-desc">${tagsHtml}${e.desc}</div>
+          <div class="cat-countdown ${cdClass}">${days === 0 ? 'DNES' : (days === 1 ? 'zítra' : 'za ' + days + ' dní')}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const rows = {
+    'hsl3': { size: 28000, stop: -0.35, target: 0.60 },
+    '3lsi': { size: 28000, stop: -0.25, target: 0.50 },
+    '3brl': { size: 24000, stop: -0.35, target: 0.70 }
+  };
+
+  function fmt(n, suffix='') {
+    if (isNaN(n) || !isFinite(n)) return '—';
+    return (n >= 0 ? '+' : '') + n.toFixed(2) + suffix;
+  }
+  function fmtUsd(n) {
+    if (isNaN(n) || !isFinite(n)) return '—';
+    return (n >= 0 ? '+$' : '−$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+  }
+
+  function recalc() {
+    let totalPnl = 0;
+    Object.keys(rows).forEach(key => {
+      const tr = document.querySelector(`tr[data-row="${key}"]`);
+      const entry = parseFloat(tr.querySelector('.entry').value);
+      const current = parseFloat(tr.querySelector('.current').value);
+      const cfg = rows[key];
+      const pnlCell = tr.querySelector('.pnl');
+      const pnlCzCell = tr.querySelector('.pnlcz');
+      const stopCell = tr.querySelector('.stop');
+      const targetCell = tr.querySelector('.target');
+      const statusCell = tr.querySelector('.status');
+
+      if (entry > 0) {
+        stopCell.textContent = (entry * (1 + cfg.stop)).toFixed(4);
+        targetCell.textContent = (entry * (1 + cfg.target)).toFixed(4);
+      } else {
+        stopCell.textContent = '—';
+        targetCell.textContent = '—';
+      }
+
+      if (entry > 0 && current > 0) {
+        const pctChange = (current - entry) / entry;
+        const usdChange = pctChange * cfg.size;
+        pnlCell.textContent = fmt(pctChange * 100, ' %');
+        pnlCell.style.color = pctChange >= 0 ? 'var(--green)' : 'var(--accent)';
+        pnlCzCell.textContent = fmtUsd(usdChange);
+        pnlCzCell.style.color = pctChange >= 0 ? 'var(--green)' : 'var(--accent)';
+        totalPnl += usdChange;
+
+        if (pctChange <= cfg.stop) {
+          statusCell.textContent = '🔴 PRODAT';
+          statusCell.style.color = 'var(--accent)';
+          statusCell.style.fontWeight = '700';
+        } else if (pctChange >= cfg.target) {
+          statusCell.textContent = '🎯 TARGET';
+          statusCell.style.color = 'var(--green)';
+          statusCell.style.fontWeight = '700';
+        } else if (pctChange <= cfg.stop * 0.7) {
+          statusCell.textContent = '🟡 pozor';
+          statusCell.style.color = 'var(--amber)';
+        } else {
+          statusCell.textContent = '🟢 OK';
+          statusCell.style.color = 'var(--green)';
+        }
+      } else {
+        pnlCell.textContent = '—';
+        pnlCzCell.textContent = '—';
+        statusCell.textContent = '—';
+        statusCell.style.color = '';
+      }
+    });
+    const totalEl = document.getElementById('total-pnl');
+    if (Math.abs(totalPnl) > 0.01) {
+      totalEl.textContent = fmtUsd(totalPnl);
+      totalEl.style.color = totalPnl >= 0 ? 'var(--green)' : 'var(--accent)';
+    } else {
+      totalEl.textContent = '—';
+    }
+  }
+
+  function save() {
+    const data = {};
+    document.querySelectorAll('.tracker tr[data-row]').forEach(tr => {
+      const key = tr.getAttribute('data-row');
+      data[key] = {
+        entry: tr.querySelector('.entry').value,
+        current: tr.querySelector('.current').value
+      };
+    });
+    localStorage.setItem('pakove_etf_tracker_2026_05_v2', JSON.stringify(data));
+  }
+  function load() {
+    const raw = localStorage.getItem('pakove_etf_tracker_2026_05_v2');
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      Object.keys(data).forEach(key => {
+        const tr = document.querySelector(`tr[data-row="${key}"]`);
+        if (!tr) return;
+        if (data[key].entry) tr.querySelector('.entry').value = data[key].entry;
+        if (data[key].current) tr.querySelector('.current').value = data[key].current;
+      });
+      recalc();
+    } catch(e) {}
+  }
+  document.querySelectorAll('.tracker input').forEach(inp => {
+    inp.addEventListener('input', () => { recalc(); save(); });
+  });
+
+  document.querySelectorAll('.checklist input').forEach((cb, i) => {
+    const key = 'pakove_etf_check_v2_' + i;
+    cb.checked = localStorage.getItem(key) === '1';
+    cb.addEventListener('change', () => {
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+    });
+  });
+
+  load();
+  renderCatalysts();
+  fetchAllPrices();
+  setInterval(fetchAllPrices, 5 * 60 * 1000);
+</script>
+
+</body>
+</html>
